@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Propuesta de audio ambiental</title>
+<meta name="claude:search" content="Presentación para cliente de una propuesta de sistema de audio ambiental en auditorios, sala audiovisual, gimnasio y canchas. Muestra cada área sobre su plano con la ubicación de bocinas, gabinete y canalización, una simulación sencilla de cobertura en decibeles, la ficha de cada equipo con foto y características, los importes por área con IVA y los puntos clave a revisar antes de instalar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#2b2e33;--card:#34383e;--soft:#3d424a;--ink:#ffffff;--mut:#d3d8df;--line:#4b515b;--hot:#5ec8f5;--on:#0b2230;--amb:#ffb547;--plan:#20213a;--deep:#1e2125}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:19px}
+a{color:inherit}button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.band{padding-block:clamp(26px,4vw,52px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+.note{font-size:13px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack tr.sg td{padding-inline-start:10px}.stack tr.sg td::before{content:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(30,33,37,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.14);color:#fff;padding:10px max(4vw,16px)}
+.top .wrap{display:flex;gap:16px;align-items:center}
+.top img{height:52px;width:auto;background:#fff;border-radius:10px;padding:4px 10px;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.top nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px}
+.top nav a{flex:none;text-decoration:none;padding:9px 16px;border-radius:12px;font:600 15px/1.2 "Space Grotesk",Inter,sans-serif;letter-spacing:.01em;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 10px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.top nav a:hover{background:linear-gradient(180deg,rgba(94,200,245,.45),rgba(94,200,245,.18));border-color:rgba(94,200,245,.8)}
+@media(max-width:600px){.top img{height:40px}}
+</style>
+<header class="top"><div class="wrap"><img src="logo.png" alt="QTEK"><nav aria-label="Secciones"><a href="#areas">Áreas</a><a href="#resumen">Inversión</a><a href="#equipo">Equipo</a><a href="#planos">Planos</a><a href="#revisar">Puntos a revisar</a><a href="#condiciones">Condiciones</a></nav></div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:end}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kick{font-size:15px;color:var(--mut);margin:0 0 10px}
+.sub{color:var(--mut);margin:14px 0 0;max-width:60ch;font-size:17px}
+.tot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tot div{background:var(--card);border-radius:14px;padding:12px 14px}
+.tot div:first-child{background:var(--hot);color:var(--on);grid-column:1/-1;padding:16px}
+.tot b{display:block;font-family:"Space Grotesk";font-size:clamp(20px,2.2vw,27px);line-height:1.15;white-space:nowrap}
+.tot div:first-child b{font-size:clamp(30px,4vw,44px)}
+.tot span{font-size:13px;opacity:.85}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;font-size:14px}
+.meta b{display:block;font-size:12px;color:var(--mut);font-weight:500}
+</style>
+<section class="band">
+ <div class="wrap hero">
+  <div>
+   <p class="kick">Propuesta técnica y económica · Cotización AUD-MTY-N9-001</p>
+   <h1>Audio ambiental para auditorios, audiovisual, gimnasio y canchas</h1>
+   <p class="sub">Sonido uniforme a volumen cómodo en cada área, con bocinas de pared Yamaha, micrófonos inalámbricos y un gabinete de control por área. Recorre cada espacio sobre su plano y toca cualquier bocina o equipo para ver su ficha.</p>
+   <div class="meta">
+    <div><b>Cliente</b>INSIDE</div>
+    <div><b>Atención</b>Ing. Garay</div>
+    <div><b>Ubicación</b>Padre Mier 276A, Centro, Monterrey, N.L.</div>
+    <div><b>Fecha</b>15/12/2026</div>
+   </div>
+  </div>
+  <div class="tot" id="tot"></div>
+ </div>
+</section>
+
+<style>
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.tab{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;font-size:15px}
+.tab[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--on);font-weight:600}
+.tool{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;margin-top:14px}
+@media(max-width:940px){.tool{grid-template-columns:minmax(0,1fr)}}
+.plan{background:var(--plan);border-radius:16px;overflow:hidden}
+.plan header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;color:#fff;flex-wrap:wrap}
+.plan header h3{font-size:22px}
+.plan header span{font-size:13px;color:#c9d3ff}
+.views{display:flex;gap:6px;padding:0 16px 10px}
+.views button{border:1px solid #4a4d78;background:transparent;color:#dfe6ff;border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer;font-size:14px}
+.views button[aria-pressed=true]{background:#fff;color:#20213a}
+.stage{position:relative;width:100%}
+.stage img{display:block;width:100%;height:auto}
+.stage canvas{position:absolute;opacity:.6;pointer-events:none}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage svg *{outline:none}
+.stage svg .bk{cursor:pointer}
+.stage svg .bk:hover rect,.stage svg .bk:focus-visible rect{stroke:#5ec8f5;stroke-width:.14}
+.stage svg .wv{pointer-events:none}
+.legend{display:flex;align-items:center;gap:10px;padding:10px 16px;color:#dfe6ff;font-size:13px;flex-wrap:wrap}
+.ramp{height:10px;flex:1 1 160px;border-radius:5px;background:linear-gradient(90deg,#1b3b8f,#1e9bb0,#61d36b,#f6d43a,#ff7a2e,#ff3b4f)}
+.key{display:inline-flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:18px;height:4px;background:var(--amb);border-radius:2px}
+.key i.sp{width:9px;height:14px;background:#fff;border:1.5px solid #06222e}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#3a3c5c;border-top:1px solid #3a3c5c}
+.kpis div{background:var(--plan);color:#fff;padding:10px 14px}
+.kpis b{display:block;font-family:"Space Grotesk";font-size:22px;line-height:1.1}
+.kpis span{font-size:12px;color:#c9d3ff}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.side{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h3{margin-bottom:8px}
+.big{font-family:"Space Grotesk";font-size:clamp(28px,3.4vw,38px);font-weight:700;color:var(--hot);line-height:1.1}
+.desc{margin:6px 0 0;font-size:15px}
+.desc li{margin-bottom:4px}
+.eqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.eq{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px;text-align:left;cursor:pointer;font-size:13px;line-height:1.25;display:flex;flex-direction:column;gap:4px}
+.eq:hover{border-color:var(--hot)}
+.eq img{width:100%;height:70px;object-fit:contain;background:#fff;border-radius:8px}
+.eq .ph{height:70px;border-radius:8px;background:var(--soft);display:grid;place-items:center;color:var(--mut);font-size:12px;text-align:center;padding:6px}
+.eq b{font-weight:600;overflow-wrap:anywhere}
+.q{font-family:"Space Grotesk";font-size:15px;color:var(--hot)}
+</style>
+<section class="band" id="areas" style="padding-top:0">
+ <div class="wrap">
+  <div class="tabs" id="tabs" role="group" aria-label="Áreas"></div>
+  <div class="tool">
+   <div>
+    <div class="plan">
+     <header><h3 id="aname"></h3><span id="ainfo"></span></header>
+     <div class="views" id="views"></div>
+     <div class="stage"><img id="pimg" alt=""><canvas id="heat"></canvas><svg id="ov" role="group" aria-label="Bocinas en el plano"></svg></div>
+     <div class="legend"><span class="key"><i class="sp"></i>Bocina</span><span class="key"><i></i>Gabinete y canaleta</span><span>60 dB</span><div class="ramp"></div><span>95 dB</span></div>
+     <div class="kpis" id="kpis"></div>
+    </div>
+    <p class="note">Simulación de referencia del sonido directo a la altura de una persona, a volumen de ambientación. No considera reflexiones ni el mobiliario. Medidas tomadas del plano arquitectónico.</p>
+   </div>
+   <div class="side">
+    <div class="card">
+     <span class="note">Inversión del área sin IVA</span>
+     <div class="big" id="atot"></div>
+     <ul class="desc" id="adesc"></ul>
+    </div>
+    <div class="card">
+     <h3>Equipo de esta área</h3>
+     <p class="note" style="margin:0 0 10px">Toca un equipo para ver foto y características.</p>
+     <div class="eqs" id="eqs"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.ar{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:14px;overflow:hidden}
+.ar>summary{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--soft);cursor:pointer;list-style:none}
+.ar>summary::-webkit-details-marker{display:none}
+.ar>summary h3{font-size:20px}
+.ar>summary .s{font-family:"Space Grotesk";font-size:22px;font-weight:700}
+.ar>summary .s::after{content:" ▾";font-size:14px;color:var(--mut)}
+.ar[open]>summary .s::after{content:" ▴"}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--mut);font-weight:600}
+td.n{text-align:right;white-space:nowrap}
+td img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:6px;cursor:pointer}
+tr.sg td{font-weight:600;font-size:13px;color:var(--mut);background:var(--bg);padding-top:10px}
+.lk{background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;font-weight:500}
+.sumg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;margin-top:18px}
+@media(max-width:860px){.sumg{grid-template-columns:minmax(0,1fr)}}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bars .l{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.bars .l b{font-family:"Space Grotesk";white-space:nowrap}
+.bars .t{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;margin-top:4px}
+.bars .t i{display:block;height:100%;background:var(--hot);border-radius:6px}
+.bars .t i.v{background:var(--mut)}
+.fin{background:var(--deep);color:#fff;border-radius:16px;padding:18px}
+.fin div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(127,127,127,.35);font-size:16px}
+.fin div b{font-family:"Space Grotesk";white-space:nowrap}
+.fin div:last-child{border:0;font-size:20px}
+.fin div:last-child b{color:var(--hot);font-size:26px}
+</style>
+<section class="band" id="resumen" style="background:var(--card)">
+ <div class="wrap">
+  <h2>Inversión por área</h2>
+  <div class="sumg">
+   <div class="bars" id="bars"></div>
+   <div class="fin" id="fin"></div>
+  </div>
+  <p class="note" style="margin-top:14px">Precios en moneda nacional. Cada partida incluye el suministro del equipo y su instalación. Abre un área para ver el detalle de partidas.</p>
+  <div id="det"></div>
+ </div>
+</section>
+
+<style>
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:16px}
+.ci{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;text-align:left;cursor:pointer}
+.ci:hover{border-color:var(--hot)}
+.ci img{width:100%;height:140px;object-fit:contain;background:#fff;border-radius:10px;margin-bottom:4px}
+.ci .ph{height:140px;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--mut);font-size:13px}
+.ci b{font-size:16px}
+.ci ul{margin:0;padding-left:18px;font-size:13px;color:var(--mut)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}
+.flow b{display:block;font-family:"Space Grotesk";font-size:16px;margin-bottom:4px}
+</style>
+<section class="band" id="equipo">
+ <div class="wrap">
+  <h2>Equipo propuesto</h2>
+  <p class="note" style="margin:8px 0 0">Equipos considerados en la propuesta, con sus características principales.</p>
+  <div class="cat" id="cat"></div>
+  <h3 style="margin-top:34px">Cómo se integra cada área</h3>
+  <div class="flow">
+   <div><b>Micrófonos</b>Receptor inalámbrico de 2 micrófonos de mano conectado a la consola o amplificador del área con cables XLR.</div>
+   <div><b>Música</b>Laptop o celular a la entrada de línea de la consola; en Audiovisual también por Bluetooth o USB del amplificador.</div>
+   <div><b>Bocinas</b>Bocinas Yamaha VS6 en muro, cableadas desde el gabinete con cable de cobre 2 × 14 AWG dentro de canaleta sobrepuesta.</div>
+   <div><b>Control y respaldo</b>Gabinete de pared con puerta de vidrio y llave, no break con regulador y multicontacto; el audio sigue funcionando ante variaciones de energía.</div>
+  </div>
+ </div>
+</section>
+
+<style>
+.ov{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(max-width:700px){.ov{grid-template-columns:minmax(0,1fr)}}
+.ov figure{margin:0;background:var(--plan);border-radius:14px;overflow:hidden}
+.ov figcaption{color:#dfe6ff;font-size:13px;padding:8px 12px}
+.ov svg g{cursor:pointer}
+</style>
+<section class="band" id="planos" style="background:var(--card)">
+ <div class="wrap">
+  <h2>Ubicación de las áreas</h2>
+  <div class="ov">
+   <figure><div class="stage"><img src="planos/n9.png" alt="Planta nivel 9"><svg id="ov9"></svg></div><figcaption>Nivel 9 · auditorios Poniente y Oriente, sala Audiovisual</figcaption></figure>
+   <figure><div class="stage"><img src="planos/n8.png" alt="Planta nivel 8"><svg id="ov8"></svg></div><figcaption>Nivel 8 · gimnasio planta alta; canchas en doble altura</figcaption></figure>
+   <figure><div class="stage"><img src="planos/n7.png" alt="Planta nivel 7"><svg id="ov7"></svg></div><figcaption>Nivel 7 · gimnasio planta baja y acceso a canchas</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<style>
+.chk{columns:2 320px;column-gap:28px;padding-left:20px;margin:16px 0 0}
+.chk li{break-inside:avoid;margin-bottom:10px}
+.nin{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.nin p{margin:6px 0 0;font-size:15px}
+</style>
+<section class="band" id="revisar">
+ <div class="wrap">
+  <h2>Puntos clave a revisar</h2>
+  <ul class="chk">
+   <li>Confirmar la altura libre de cada área y si lleva plafón, para fijar la altura final de las bocinas.</li>
+   <li>Validar en sitio la ubicación de cada gabinete y la trayectoria de canaleta marcada en los planos.</li>
+   <li>Auditorios Oriente 1 y 2: confirmar si el elemento central es muro móvil y cómo se usarán las salas.</li>
+   <li>Canchas: confirmar el muro o estructura donde se anclarán las bocinas a la altura del nivel 8.</li>
+   <li>Definir horario y accesos para trabajar en cada área sin interrumpir su uso.</li>
+   <li>Cualquier cambio de ubicación de bocinas o de trayectoria se revisa en conjunto antes de instalar.</li>
+  </ul>
+  <div class="nin"><b>No incluido en esta propuesta</b>
+   <p>Contacto eléctrico dedicado de 127 V con tierra física para cada gabinete, obra civil (ranuras, resanes y pintura) y rejillas de protección contra balonazos para las bocinas de canchas. Se pueden cotizar por separado si se requieren.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.cond{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;margin-top:16px}
+@media(max-width:800px){.cond{grid-template-columns:minmax(0,1fr)}}
+.cond ul{margin:0;padding-left:20px}
+.cond li{margin-bottom:6px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ct{background:var(--deep);color:#fff;border-radius:16px;padding:18px;border-top:4px solid var(--hot)}
+.ct .role{color:var(--hot);font-weight:600}
+footer{background:var(--deep);color:#fff;padding:18px max(4vw,16px);font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}footer img{height:44px;background:#fff;border-radius:8px;padding:3px 8px}
+.ct b{font-family:"Space Grotesk";font-size:22px;display:block}
+.ct dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;font-size:15px}
+.ct dt{opacity:.7}.ct dd{margin:0;overflow-wrap:anywhere}
+</style>
+<section class="band" id="condiciones" style="background:var(--card)">
+ <div class="wrap">
+  <h2>Condiciones comerciales</h2>
+  <div class="cond">
+   <ul>
+    <li>Cotizado en moneda nacional; los precios unitarios no incluyen IVA.</li>
+    <li>Vigencia de la cotización: 7 días.</li>
+    <li>Condiciones de pago: por definir.</li>
+    <li>Precios sujetos a cambio sin previo aviso y a variaciones del tipo de cambio.</li>
+    <li>El tiempo de entrega está sujeto a disponibilidad al momento de la orden; los tiempos por equipo se indican en el detalle de cada área.</li>
+    <li>Incluye configuración, ecualización, pruebas y puesta en marcha por área, y viáticos y gastos de traslado del proyecto.</li>
+   </ul>
+   <div class="team">
+    <div class="ct"><b>Leobardo Javier Simental</b><span class="role">Director de proyectos</span><dl><dt>Empresa</dt><dd>QTEK COMPUTACIÓN</dd><dt>Correo</dt><dd><a href="mailto:leobardo@qteksolucionesti.com">leobardo@qteksolucionesti.com</a></dd></dl></div>
+    <div class="ct"><b>Eligio Silvestre</b><span class="role">Analista de proyectos</span><dl><dt>Empresa</dt><dd>QTEK COMPUTACIÓN</dd><dt>Correo</dt><dd><a href="mailto:eligio.silvestre@qteksolucionesti.com">eligio.silvestre@qteksolucionesti.com</a></dd></dl></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap"><img src="logo.png" alt="QTEK"><span><b>QTEK COMPUTACIÓN</b> · Leobardo Javier Simental, Director de proyectos · Eligio Silvestre, Analista de proyectos</span><span style="opacity:.75">Cotización AUD-MTY-N9-001 · 15/12/2026</span></div></footer>
+
+<style>
+dialog{border:0;border-radius:18px;padding:0;background:var(--card);color:var(--ink);width:min(760px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(6,34,46,.6)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:1}
+.dh h3{font-size:21px}
+.xbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;font-size:22px;line-height:1}
+.db{padding:18px}
+.eqd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px}
+@media(max-width:620px){.eqd{grid-template-columns:minmax(0,1fr)}}
+.eqd img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:14px}
+.eqd .ph{aspect-ratio:1;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--mut)}
+.eqd ul{margin:8px 0;padding-left:18px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin-top:10px}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:500}
+.ctx{background:var(--hot);color:var(--on);border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 12px}
+</style>
+<dialog id="eqdlg" aria-labelledby="eqt">
+ <div class="dh"><h3 id="eqt"></h3><button class="xbtn" data-close aria-label="Cerrar">×</button></div>
+ <div class="db" id="eqb"></div>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const fmt=v=>'$'+v.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+// Equipos (datos para el cliente; sin proveedor)
+const P={
+ emx5:{n:'Consola mezcladora amplificada de 12 canales',b:'Yamaha',mo:'EMX5',id:244498,f:['8 entradas de micrófono XLR con alimentación phantom','Potencia 2 × 630 W a 4 Ω · 460 W a 8 Ω','24 efectos SPX y supresor de retroalimentación','Salidas SpeakON, STEREO OUT, REC OUT y 2 AUX','465 × 325 × 308 mm · 9.5 kg']},
+ sf2240:{n:'Amplificador mezclador de 100 V con 2 zonas de 240 W',b:'EPCOM ProAudio',mo:'SF-2240UC',id:205625,f:['2 zonas × 240 W (4–16 Ω o línea de 100 V)','Matriz de 6 entradas','4 entradas de micrófono con phantom','Bluetooth, USB, SD, FM y MP3','Entradas MUTE/EMC para panel de incendio']},
+ vs6:{n:'Bocina de pared de 6.5" y 2 vías',b:'Yamaha',mo:'VS6',id:215633,f:['Woofer 6.5" + tweeter 1"','Línea de 100 V (25 / 12.5 / 6.3 W) u 8 Ω, 25 W RMS','Sensibilidad 90 dB · 80 Hz–20 kHz','Protección IPX3; soporte en U incluido y caja pintable']},
+ sf685:{n:'Control de volumen de pared',b:'EPCOM ProAudio',mo:'SF-685',id:171785,f:['Para línea de 100 V, hasta 100 W','10 pasos de 3 dB','Montaje al ras o sobrepuesto']},
+ mh:{n:'Sistema inalámbrico UHF con 2 micrófonos de mano',b:'EPCOM ProAudio',mo:'EP-592U/259H',id:266055,f:['Receptor dual UHF 470–830 MHz','2 salidas XLR balanceadas','Más de 10 h de uso con 2 pilas AA','Chasis para rack de 19"']},
+ xlr:{n:'Cable de micrófono XLR macho-hembra de 10 m',b:'Cosmiconn',mo:'CMC-MF3-MM3-L-10M',id:222099,f:['Conecta el receptor a la consola','Contactos dorados y triple blindaje']},
+ gab:{n:'Gabinete de pared 19" de 12U con puerta de vidrio',b:'LinkedPro',mo:'SR1912GN3G',id:253155,f:['Puerta de vidrio con llave','Profundidad útil 592 mm','Carga de 100 kg','Preparación para ventiladores de 120 mm']},
+ ups:{n:'No break interactivo 1500 VA / 900 W',b:'CyberPower',mo:'OR1500LCDRT2U',id:82127,f:['Regulador de voltaje integrado (AVR)','Montaje en rack o torre, 2U','8 contactos NEMA 5-15R','Respaldo de 6 min a 900 W · 18 min a 450 W']},
+ ch1:{n:'Charola fija 1U para rack',b:'LinkedPro',mo:'SCH341U',id:235022,f:['34 cm de fondo','Carga sugerida 7.5 kg']},
+ kit:{n:'Tornillería para rack, 50 piezas',b:'LinkedPro',mo:'LP-RKMT-001',id:226059,f:['Soporta hasta 50 kg']},
+ pdu:{n:'Multicontacto horizontal de rack, 8 contactos',b:'LinkedPro',mo:'HTCM-1U',id:78561,f:['8 contactos NEMA 5-15R en 1U','120 V / 15 A']},
+ cab:{n:'Cable para bocina 2 × 14 AWG de cobre',b:'EPCOM ProAudio',mo:'EP-1402/500',id:221468,um:'m',f:['Cobre 14 AWG','300 V · UL CL3R / CMR']},
+ cnl:{n:'Canaleta de PVC sobrepuesta con tapa',mo:'20 × 17 mm, color negro',um:'m',f:['Aloja el cable de bocinas desde el gabinete','Instalación sobrepuesta en muro']},
+ cfg:{n:'Configuración, ecualización, pruebas y puesta en marcha',svc:true,um:'serv'}
+};
+// Precios unitarios de la cotización AUD-MTY-N9-001 (producto, mano de obra), sin IVA
+const U={emx5:[21941.321333333337,4845.936],sf2240:[15098.988833333333,3334.746],vs6:[4545.105583333334,1003.827],sf685:[388.8908333333334,85.89],mh:[10534.48625,2326.635],xlr:[399.37716666666665,88.206],gab:[6180.335166666666,1364.982],ups:[14512.555583333333,3205.227],ch1:[563.9664166666666,124.557],kit:[276.73325,61.119],pdu:[1138.7451666666666,251.502],cab:[34.676998903508775,7.658723684210527],cnl:[101.875,22.5],cfg:[0,2200]};
+const ENT={emx5:'3-5 días hábiles',vs6:'3-5 días hábiles',kit:'3-5 días hábiles',pdu:'5-7 días hábiles',cnl:'5-7 días hábiles',cfg:'Según programa'};
+const ent=k=>ENT[k]||'1-3 días hábiles';
+const VIAT=100000;
+const rack=[['gab',1],['ups',1],['ch1',1],['kit',1],['pdu',1]];
+const mic=[['mh',1],['xlr',2]];
+const G=(ctl,spk,canal)=>[['Equipo de control y amplificación',ctl],['Bocinas y control de volumen',spk],['Micrófonos inalámbricos',mic],['Gabinete, energía y respaldo',rack],['Canalización y cableado',canal],['Servicios',[['cfg',1]]]];
+const SP={vs6:{sens:90,cov:90}};
+const N9=[1449,2493.992,1514,2541.008];
+const A=[
+ {id:'pon',n:'Auditorio Poniente',lv:'Nivel 9',img:'planos/poniente.png',ib:[1455.4,2502.799,1471.1,2513.901],r:[1456.43,2503.83,1470.14,2512.875],w:'ns',lh:1.2,rk:{side:'w',f:.14,out:.45},s:{n:8,t:12.5,h:2.6},
+  d:['8 bocinas Yamaha VS6 en los muros largos','Consola amplificada Yamaha EMX5 con 2 micrófonos inalámbricos de mano','Gabinete junto a la esquina norponiente, con no break y multicontacto'],
+  g:G([['emx5',1]],[['vs6',8]],[['cab',330],['cnl',36,[95.08333333333333,21]]])},
+ {id:'ori',n:'Auditorios Oriente 1 y 2',lv:'Nivel 9',img:'planos/oriente.png',ib:[1489.4,2502.8,1506.3,2513.7],r:[1490.40,2503.78,1505.32,2512.70],sx:1497.85,w:'ns',lh:1.2,rk:{side:'e',f:.1,out:.35},s:{n:8,t:12.5,h:2.6,split:true},
+  d:['8 bocinas Yamaha VS6, 4 en cada sala','Consola amplificada Yamaha EMX5 con 2 micrófonos inalámbricos de mano','Gabinete junto a la esquina nororiente; canaleta por los muros norte, oriente y sur'],
+  g:G([['emx5',1]],[['vs6',8]],[['cab',228],['cnl',37]])},
+ {id:'av',n:'Audiovisual',lv:'Nivel 9',img:'planos/audiovisual.png',ib:[1489.4,2511.899,1506.3,2521.001],r:[1490.40,2512.9,1505.35,2520.0],w:'ns',lh:1.2,rk:{side:'n',f:.047,out:.45},s:{n:6,t:12.5,h:2.6},
+  d:['6 bocinas Yamaha VS6 en línea de 100 V, en 2 zonas','Amplificador EPCOM SF-2240UC con Bluetooth y USB, y 2 micrófonos inalámbricos de mano','2 controles de volumen de pared'],
+  g:G([['sf2240',1]],[['vs6',6],['sf685',2]],[['cab',330],['cnl',34]])},
+ {id:'gym',n:'Gimnasio y canchas',lv:'Niveles 7 y 8',img:'planos/gym.png',ib:[1478.7,2501.2,1506.45,2520.99],r:[1479.7,2502.0,1505.45,2519.99],lh:1.5,
+  views:[{lv:'Nivel 7',img:'planos/gym7.png'},{lv:'Nivel 8',img:'planos/gym.png'}],
+  subs:[
+   {n:'Gimnasio PB',vw:0,rk:{side:'n',f:.25},r:[1478.9,2503.5,1499.5,2516.1],w:'ns',lh:1.5,zs:[0,0],s:{n:8,t:12.5,h:3.5}},
+   {n:'Gimnasio PA',vw:1,rk:{side:'n',f:.22,up:1,lab:'Sube del gabinete (nivel 7)'},r:[1479.7,2502.0,1499.5,2519.9],w:'ns',lh:1.5,zs:[1,1],s:{n:8,t:12.5,h:4}},
+   {n:'Canchas',vw:1,vws:[0,1],rk:{side:'w',f:.28,from:0,lab:'Llega del gabinete del gimnasio PB'},r:[1499.88,2504.06,1505.45,2519.99],w:'ew',lh:1.5,can:true,zs:[2,3],s:{n:4,t:12.5,h:5.5}}],
+  d:['20 bocinas Yamaha VS6: 8 en gimnasio planta baja, 8 en planta alta y 4 en canchas','Consola amplificada Yamaha EMX5 con 2 micrófonos inalámbricos de mano','4 controles de volumen de pared','Un solo gabinete en el gimnasio planta baja; el cable sube a planta alta y a canchas'],
+  g:G([['emx5',1]],[['vs6',8,null,'Gimnasio planta baja'],['vs6',8,null,'Gimnasio planta alta'],['vs6',4,null,'Canchas'],['sf685',4]],[['cab',640],['cnl',150]])}
+];
+const K={hol:1.5,rk:3,baj:.6,fac:10,ent:4.5};
+const lines=a=>a.g.flatMap(([t,it])=>it.map(([k,q,u,nt])=>{const [p,m]=u||U[k];return {k,q,p,m,nt,t,imp:q*(p+m)}}));
+const tot=a=>lines(a).reduce((s,x)=>s+x.imp,0);
+const dims=a=>({W:a.r[2]-a.r[0],D:a.r[3]-a.r[1]});
+const m2=a=>a.subs?a.subs.reduce((t,b)=>t+(b.r[2]-b.r[0])*(b.r[3]-b.r[1]),0):dims(a).W*dims(a).D;
+const VIS=(b,vw)=>(b.vws||[b.vw||0]).includes(vw);
+let cur=A[0].id,vw=0;
+try{const h=location.hash.slice(1);if(A.some(a=>a.id===h))cur=h}catch(e){}
+
+// ----- bocinas en el plano -----
+function layout(a){
+ if(a.subs)return a.subs.flatMap((b,i)=>layout1(b,b.s).map(p=>Object.assign(p,{u:p.u+b.r[0]-a.r[0],v:p.v+a.r[3]-b.r[3],z:b.zs[p.z],si:i})));
+ return layout1(a,a.s);
+}
+function layout1(a,s){
+ const {W,D}=dims(a),n=s.n,out=[],t=a.can?35:15;
+ const tilt=t*Math.PI/180,ct=Math.cos(tilt),stt=Math.sin(tilt),inset=.15;
+ const wall=(u,v,nx,ny,z)=>out.push({u,v,h:s.h,a:[nx*ct,ny*ct,-stt],z,t:s.t,si:0});
+ if(a.w==='ns'){
+  const halves=a.sx?[[0,a.sx-a.r[0]],[a.sx-a.r[0],W]]:[[0,W]];
+  const per=Math.max(1,Math.round(n/halves.length/2));
+  halves.forEach(([x0,x1],hi)=>{const Lh=x1-x0;for(let i=0;i<per;i++){wall(x0+(i+.35)*Lh/per,inset,0,1,a.sx?hi:0);wall(x0+(i+.65)*Lh/per,D-inset,0,-1,a.sx?hi:1)}});
+ }else{
+  const per=Math.max(1,Math.round(n/2));
+  for(let i=0;i<per;i++){wall(inset,(i+.35)*D/per,1,0,0);wall(W-inset,(i+.65)*D/per,-1,0,1)}
+ }
+ return out;
+}
+function spl(a,L,vw){
+ const {W,D}=dims(a),res=a.subs?.25:.2,cw=Math.ceil(W/res),chh=Math.ceil(D/res),g=new Float32Array(cw*chh);
+ const us=a.sx?a.sx-a.r[0]:0,lvl=-10,sp=SP.vs6,half=sp.cov/2;
+ const box=a.subs?a.subs.map(b=>VIS(b,vw)?[b.r[0]-a.r[0],a.r[3]-b.r[3],b.r[2]-a.r[0],a.r[3]-b.r[1],b.lh]:[1e9,1e9,-1e9,-1e9,0]):null;
+ for(let j=0;j<chh;j++)for(let i=0;i<cw;i++){
+  const x=(i+.5)*res,y=(j+.5)*res;let e=0,si=0,lh=a.lh;
+  if(box){si=box.findIndex(b=>x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]);if(si<0){g[j*cw+i]=NaN;continue}lh=box[si][4]}
+  for(const p of L){
+   if(box&&p.si!==si)continue;
+   if(a.sx&&a.s.split&&((x<us)!==(p.u<us)))continue;
+   const dx=x-p.u,dy=y-p.v,dz=lh-p.h,d=Math.max(.5,Math.hypot(dx,dy,dz));
+   const c=(dx*p.a[0]+dy*p.a[1]+dz*p.a[2])/d,th=Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI,att=Math.max(-24,-6*((th/half)**2));
+   e+=10**((sp.sens+10*Math.log10(p.t)+lvl-20*Math.log10(d)+att)/10);
+  }
+  g[j*cw+i]=10*Math.log10(e||1e-9);
+ }
+ return {g,cw,chh,res};
+}
+const RAMP=[[27,59,143],[30,155,176],[97,211,107],[246,212,58],[255,122,46],[255,59,79]];
+function col(db){let t=(db-60)/35;t=Math.max(0,Math.min(.9999,t))*(RAMP.length-1);const i=Math.floor(t),f=t-i,a=RAMP[i],b=RAMP[i+1];return a.map((v,k)=>Math.round(v+(b[k]-v)*f))}
+// ----- canaleta: tramo perimetral desde el gabinete -----
+function per(W,D,u,v){const m=Math.min(v,D-v,u,W-u);return m===v?u:m===W-u?W+v:m===D-v?W+D+(W-u):2*W+D+(D-v)}
+function sxy(W,D,t,ins){const P=2*(W+D);t=((t%P)+P)%P;if(t<=W)return[t,ins];if(t<=W+D)return[W-ins,t-W];if(t<=2*W+D)return[W-(t-W-D),D-ins];return[ins,D-(t-2*W-D)]}
+function route(a){
+ const subs=a.subs?a.subs.map((b,i)=>[b,i]):[[a,0]],draw=[],VA={};
+ const sOf=(W,D,rk)=>rk.side==='n'?rk.f*W:rk.side==='e'?W+rk.f*D:rk.side==='s'?W+D+(1-rk.f)*W:2*W+D+(1-rk.f)*D;
+ if(a.subs)a.subs.forEach((b,j)=>{const rk=b.rk;if(rk.from==null)return;const W=b.r[2]-b.r[0],D=b.r[3]-b.r[1],[u,v]=sxy(W,D,sOf(W,D,rk),0),fb=a.subs[rk.from];(VA[rk.from]=VA[rk.from]||[]).push({u:b.r[0]+u-fb.r[0],v:fb.r[3]-(b.r[3]-v)})});
+ for(const [b,si] of subs){
+  const W=b.r[2]-b.r[0],D=b.r[3]-b.r[1],P=2*(W+D),rk=b.rk,L=layout1(b,b.s),s0=sOf(W,D,rk);
+  const at=L.map(p=>({t:per(W,D,p.u,p.v)}));
+  for(const v of VA[si]||[]){const vu=Math.min(Math.max(v.u,0),W),vv=Math.min(Math.max(v.v,0),D);at.push({t:per(W,D,vu,vv),vx:[v.u,v.v]})}
+  const ts=[s0,...at.map(q=>q.t)].sort((p,q)=>p-q);let g=-1,gi=0;
+  for(let i=0;i<ts.length;i++){const gap=((ts[(i+1)%ts.length]-ts[i])+P)%P||(ts.length===1?P:0);if(gap>g){g=gap;gi=i}}
+  const st0=ts[(gi+1)%ts.length],arc=ts.length>1?P-g:0,tt=t=>((t-st0)+P)%P,ins=.12,pts=[];
+  const cs=[0,W,W+D,2*W+D,P].map(tt).filter(x=>x>.01&&x<arc-.01).sort((p,q)=>p-q);
+  for(const x of [0,...cs,arc])pts.push(sxy(W,D,st0+x,ins));
+  const brs=at.filter(q=>q.vx).map(q=>[sxy(W,D,q.t,ins),q.vx]);
+  const nv={n:[0,-1],s:[0,1],e:[1,0],w:[-1,0]}[rk.side],wp=sxy(W,D,s0,ins),ro=rk.out?rk.out+ins:0;
+  draw.push({b,du:b.r[0]-a.ib[0],dv:a.ib[3]-b.r[3],pts,brs,wp,rack:[wp[0]+nv[0]*ro,wp[1]+nv[1]*ro],lab:rk.lab||'Gabinete',ext:!!(rk.up||rk.from!=null)});
+ }
+ return draw;
+}
+
+// ----- vista -----
+function render(){
+ const a=A.find(x=>x.id===cur);
+ document.querySelectorAll('#tabs .tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===cur));
+ if(!a.subs)vw=0;
+ const {W,D}=dims(a),L=layout(a);
+ $('#aname').textContent=a.subs?`${a.n} · ${a.views[vw].lv}`:a.n;
+ $('#ainfo').textContent=`${a.lv} · ≈ ${Math.round(m2(a))} m²`;
+ $('#views').style.display=a.subs?'flex':'none';
+ $('#views').innerHTML=a.subs?a.views.map((v,i)=>`<button data-v="${i}" aria-pressed="${i===vw}">${v.lv}${i===0?' · gimnasio PB y canchas':' · gimnasio PA y canchas'}</button>`).join(''):'';
+ const img=$('#pimg'),src=a.subs?a.views[vw].img:a.img;if(img.getAttribute('src')!==src)img.src=src;img.alt='Plano de '+a.n;
+ const IW=a.ib[2]-a.ib[0],IH=a.ib[3]-a.ib[1],ox=a.r[0]-a.ib[0],oy=a.ib[3]-a.r[3];
+ const cv=$('#heat');Object.assign(cv.style,{left:ox/IW*100+'%',top:oy/IH*100+'%',width:W/IW*100+'%',height:D/IH*100+'%'});
+ const R=spl(a,L,vw);cv.width=R.cw;cv.height=R.chh;
+ const cx=cv.getContext('2d'),id=cx.createImageData(R.cw,R.chh);
+ for(let k=0;k<R.g.length;k++){if(Number.isNaN(R.g[k]))continue;const c=col(R.g[k]);id.data.set([c[0],c[1],c[2],255],k*4)}
+ cx.putImageData(id,0,0);
+ const svg=$('#ov');svg.setAttribute('viewBox',`0 0 ${IW} ${IH}`);svg.setAttribute('preserveAspectRatio','none');
+ let o=a.subs?a.subs.filter(b=>VIS(b,vw)).map(b=>`<rect x="${b.r[0]-a.ib[0]}" y="${a.ib[3]-b.r[3]}" width="${b.r[2]-b.r[0]}" height="${b.r[3]-b.r[1]}" fill="none" stroke="#fff" stroke-width=".08" stroke-dasharray=".35 .2"/>`).join(''):`<rect x="${ox}" y="${oy}" width="${W}" height="${D}" fill="none" stroke="#fff" stroke-width=".06" stroke-dasharray=".25 .15"/>`;
+ if(a.sx)o+=`<line x1="${a.sx-a.ib[0]}" x2="${a.sx-a.ib[0]}" y1="${oy}" y2="${oy+D}" stroke="#ffb547" stroke-width=".08" stroke-dasharray=".3 .2"/>`;
+ for(const d of route(a)){if(!VIS(d.b,vw))continue;
+  const Q=pt=>`${(d.du+pt[0]).toFixed(2)},${(d.dv+pt[1]).toFixed(2)}`;
+  o+=`<polyline points="${d.pts.map(Q).join(' ')}" fill="none" stroke="#ffb547" stroke-width=".16" stroke-linejoin="round" opacity=".95"/>`;
+  for(const [p0,p1] of d.brs)o+=`<line x1="${d.du+p0[0]}" y1="${d.dv+p0[1]}" x2="${d.du+p1[0]}" y2="${d.dv+p1[1]}" stroke="#ffb547" stroke-width=".1" stroke-dasharray=".3 .15"/>`;
+  const [rx,ry]=[d.du+d.rack[0],d.dv+d.rack[1]];
+  if(d.wp[0]!==d.rack[0]||d.wp[1]!==d.rack[1])o+=`<line x1="${d.du+d.wp[0]}" y1="${d.dv+d.wp[1]}" x2="${rx}" y2="${ry}" stroke="#ffb547" stroke-width=".16"/>`;
+  o+=d.ext?`<circle cx="${rx}" cy="${ry}" r=".32" fill="#ffb547" stroke="#06222e" stroke-width=".06"/>`:`<rect x="${rx-.4}" y="${ry-.3}" width=".8" height=".6" rx=".08" fill="#ffb547" stroke="#06222e" stroke-width=".06"/>`;
+  const rt=rx>IW*.6;o+=`<text x="${rt?rx-.6:rx+.6}" y="${ry+(ry>(oy+D/2)?-.45:.75)}" font-size=".42" text-anchor="${rt?'end':'start'}" fill="#ffb547" font-family="Inter" font-weight="700" stroke="#20213a" stroke-width=".1" paint-order="stroke">${d.lab}</text>`}
+ L.forEach((p,i)=>{if(a.subs&&!VIS(a.subs[p.si],vw))return;const X=ox+p.u,Y=oy+p.v,ang=Math.atan2(p.a[1],p.a[0])*180/Math.PI;
+  o+=wave(X,Y,ang,i);
+  o+=`<g class="bk" data-i="${i}" tabindex="0" role="button" aria-label="Bocina ${i+1}"><g transform="translate(${X} ${Y}) rotate(${ang})"><path d="M0 0 L1.1 -0.75 A1.35 1.35 0 0 1 1.1 0.75 Z" fill="#5ec8f5" opacity=".18"/><rect x="-.18" y="-.32" width=".36" height=".64" rx=".06" fill="#fff" stroke="#06222e" stroke-width=".05"/></g><text x="${X}" y="${Y+(p.a[1]<0?-.5:p.a[1]>0?.85:.2)}" font-size=".38" text-anchor="middle" fill="#fff" font-family="Inter" font-weight="600">${i+1}</text></g>`});
+ svg.innerHTML=o;
+ const m=.6,vals=[];for(let j=0;j<R.chh;j++)for(let i=0;i<R.cw;i++){const x=(i+.5)*R.res,y=(j+.5)*R.res,v=R.g[j*R.cw+i];if(x>m&&y>m&&x<W-m&&y<D-m&&!Number.isNaN(v))vals.push(v)}
+ vals.sort((p,q)=>p-q);const q=f=>vals[Math.floor(f*(vals.length-1))];
+ const avg=10*Math.log10(vals.reduce((t,v)=>t+10**(v/10),0)/vals.length);
+ $('#kpis').innerHTML=`<div><b>${L.length}</b><span>bocinas Yamaha VS6</span></div><div><b>${(m2(a)/L.length).toFixed(0)} m²</b><span>por bocina</span></div><div><b>${avg.toFixed(0)} dB</b><span>nivel promedio${a.subs?' (este nivel)':''}</span></div><div><b>±${((q(.95)-q(.05))/2).toFixed(1)} dB</b><span>uniformidad</span></div>`;
+ $('#atot').textContent=fmt(tot(a));
+ $('#adesc').innerHTML=a.d.map(t=>`<li>${t}</li>`).join('');
+ const seen={};
+ $('#eqs').innerHTML=lines(a).filter(x=>{if(seen[x.k]){seen[x.k].q+=x.q;return false}seen[x.k]=x;return true}).map(x=>Object.assign({},x,{q:seen[x.k].q})).map(x=>{const p=P[x.k];return `<button class="eq" data-k="${x.k}">${p.id?`<img src="img/${p.id}.png" alt="">`:`<span class="ph">${p.svc?'Servicio':'Canalización'}</span>`}<span class="q">${x.q} ${p.um||'pza'}</span><b>${p.mo&&!p.svc&&x.k!=='cnl'?p.mo:p.n}</b></button>`}).join('');
+}
+
+const still=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
+function wave(X,Y,ang,i){
+ const d='M0.42 -0.42 A0.594 0.594 0 0 1 0.42 0.42',T=2.4;let g=`<g class="wv" transform="translate(${X} ${Y}) rotate(${ang})">`;
+ for(let k=0;k<3;k++){const b=(-(k*T/3)-(i%4)*.15).toFixed(2);
+  g+=still?`<path d="${d}" transform="scale(${1.4+k*1.4})" fill="none" stroke="#bfeaff" stroke-width="1.6" vector-effect="non-scaling-stroke" opacity="${.7-k*.2}"/>`
+  :`<path d="${d}" fill="none" stroke="#bfeaff" stroke-width="2" vector-effect="non-scaling-stroke"><animateTransform attributeName="transform" type="scale" values="0.7;5.2" dur="${T}s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.95;0" dur="${T}s" begin="${b}s" repeatCount="indefinite"/></path>`}
+ return g+'</g>';
+}
+function showEq(k,ctx){
+ const p=P[k];
+ const where=A.map(a=>{const q=lines(a).filter(x=>x.k===k).reduce((t,x)=>t+x.q,0);return q?`${a.n} (${q})`:null}).filter(Boolean).join(', ');
+ const [pu,mo]=U[k];
+ $('#eqt').textContent=p.b?`${p.b} ${p.mo}`:p.n;
+ $('#eqb').innerHTML=`${ctx?`<p class="ctx">${ctx}</p>`:''}<div class="eqd">${p.id?`<img src="lg/${p.id}.jpg" alt="${p.n}">`:`<div class="ph">${p.svc?'Servicio':'Canalización'}</div>`}<div><p style="margin:0;font-weight:600">${p.n}</p>${p.f?`<ul>${p.f.map(f=>`<li>${f}</li>`).join('')}</ul>`:''}<dl class="kv">
+ ${p.b?`<dt>Marca</dt><dd>${p.b}</dd>`:''}${p.svc?'':`<dt>Modelo</dt><dd>${p.mo}</dd>`}
+ <dt>Precio unitario</dt><dd>${fmt(pu+mo)} ${p.um==='m'?'por metro':p.svc?'por área':'por pieza'} · suministro e instalación, sin IVA${k==='cnl'?' (Auditorio Poniente: $116.08)':''}</dd>
+ <dt>Entrega</dt><dd>${ent(k)}</dd>${where?`<dt>Se instala en</dt><dd>${where}</dd>`:''}</dl></div></div>`;
+ $('#eqdlg').showModal();
+}
+
+function summary(){
+ const ts=A.map(tot),sub=ts.reduce((s,v)=>s+v,0)+VIAT,mx=Math.max(...ts,VIAT);
+ $('#tot').innerHTML=`<div><span>Inversión total con IVA</span><b>${fmt(sub*1.16)}</b></div><div><span>Subtotal sin IVA</span><b>${fmt(sub)}</b></div><div><span>Áreas · bocinas</span><b>4 · ${A.reduce((t,a)=>t+layout(a).length,0)}</b></div>`;
+ $('#bars').innerHTML=A.map((a,i)=>`<div><div class="l"><span>${a.n} · ${a.lv}</span><b>${fmt(ts[i])}</b></div><div class="t"><i style="width:${ts[i]/mx*100}%"></i></div></div>`).join('')+`<div><div class="l"><span>Viáticos y gastos de traslado</span><b>${fmt(VIAT)}</b></div><div class="t"><i class="v" style="width:${VIAT/mx*100}%"></i></div></div>`;
+ $('#fin').innerHTML=`<div><span>Subtotal</span><b>${fmt(sub)}</b></div><div><span>IVA 16 %</span><b>${fmt(sub*.16)}</b></div><div><span>Total</span><b>${fmt(sub*1.16)}</b></div>`;
+ $('#det').innerHTML=A.map((a,ai)=>{let n=0,body='';
+  for(const [t,it] of a.g){body+=`<tr class="sg"><td colspan="6">${t}</td></tr>`;
+   for(const [k,q,u,nt] of it){const p=P[k],[pu,mo]=u||U[k];
+    body+=`<tr><td>${p.id?`<img src="img/${p.id}.png" alt="" data-k="${k}">`:''}</td><td><button class="lk" data-k="${k}">${p.n}</button><br><span class="note">${ai+1}.${String(++n).padStart(2,'0')}${p.b?` · ${p.b} ${p.mo}`:p.svc?'':` · ${p.mo}`}${nt?' · '+nt:''}</span></td><td class="n">${q} ${p.um||'pza'}</td><td class="n">${fmt(pu+mo)}<br><span class="note">${p.svc?'servicio':`equipo ${fmt(pu)} + inst. ${fmt(mo)}`}</span></td><td class="n"><b>${fmt(q*(pu+mo))}</b></td><td>${ent(k)}</td></tr>`}}
+  return `<details class="ar"><summary><h3>${ai+1}. ${a.n} · ${a.lv}</h3><span class="s">${fmt(tot(a))}</span></summary><div class="scroll"><table class="stack"><thead><tr><th></th><th>Concepto</th><th>Cant.</th><th>Precio unitario</th><th>Importe</th><th>Entrega</th></tr></thead><tbody>${body}</tbody></table></div></details>`}).join('')+
+  `<details class="ar"><summary><h3>Viáticos y gastos de traslado</h3><span class="s">${fmt(VIAT)}</span></summary><p style="padding:0 16px" class="note">Un servicio para todo el proyecto.</p></details>`;
+}
+function catalog(){
+ const ks=['emx5','sf2240','vs6','sf685','mh','xlr','gab','ups','ch1','kit','pdu','cab','cnl'];
+ $('#cat').innerHTML=ks.map(k=>{const p=P[k];return `<button class="ci" data-k="${k}">${p.id?`<img src="img/${p.id}.png" alt="" loading="lazy">`:`<span class="ph">Canalización</span>`}<b>${p.b?p.b+' ':''}${p.mo}</b><span class="note">${p.n}</span><ul>${(p.f||[]).slice(0,3).map(f=>`<li>${f}</li>`).join('')}</ul></button>`}).join('');
+}
+function overview(){
+ const IW=N9[2]-N9[0],IH=N9[3]-N9[1];
+ const lbl=a=>{const t=a.n.replace('Auditorios ','').replace('Auditorio ',''),w=a.r[2]-a.r[0],hh=a.r[3]-a.r[1],cx=(a.r[0]+a.r[2])/2-N9[0],cy=N9[3]-(a.r[1]+a.r[3])/2,vert=hh>w*1.6,len=vert?hh:w,fs=Math.min(1.7,(len*.86)/(t.length*.6));
+  return `<text x="${cx}" y="${cy}" font-size="${fs.toFixed(2)}" fill="#fff" text-anchor="middle" dominant-baseline="middle" font-family="Space Grotesk" font-weight="700" stroke="#20213a" stroke-width="${(fs*.12).toFixed(2)}" paint-order="stroke"${vert?` transform="rotate(-90 ${cx} ${cy})"`:''}>${t}</text>`};
+ const draw=(sel,list)=>{const s=$(sel);s.setAttribute('viewBox',`0 0 ${IW} ${IH}`);s.setAttribute('preserveAspectRatio','none');
+  s.innerHTML=list.map(a=>`<g data-a="${a.id}"><rect x="${a.r[0]-N9[0]}" y="${N9[3]-a.r[3]}" width="${a.r[2]-a.r[0]}" height="${a.r[3]-a.r[1]}" fill="#5ec8f5" fill-opacity=".3" stroke="#5ec8f5" stroke-width=".25"/>${lbl(a)}</g>`).join('')};
+ draw('#ov9',A.filter(a=>a.id!=='gym'));draw('#ov8',A.filter(a=>a.id==='gym'));draw('#ov7',A.filter(a=>a.id==='gym'));
+}
+const go=id=>{cur=id;vw=0;render();try{history.replaceState(null,'','#'+id)}catch(e){}};
+
+$('#tabs').innerHTML=A.map(a=>`<button class="tab" data-a="${a.id}">${a.n}</button>`).join('');
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)go(b.dataset.a)});
+$('#views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){vw=+b.dataset.v;render()}});
+document.querySelectorAll('#ov9,#ov8,#ov7').forEach(s=>s.addEventListener('click',e=>{const g=e.target.closest('[data-a]');if(g){go(g.dataset.a);$('#areas').scrollIntoView({behavior:'smooth'})}}));
+const spkInfo=g=>{const a=A.find(x=>x.id===cur),L=layout(a),i=+g.dataset.i,p=L[i],sub=a.subs?a.subs[p.si].n+' · ':'';showEq('vs6',`Bocina ${i+1} de ${L.length} · ${a.n} · ${sub}montaje en muro a ${p.h.toFixed(1)} m`)};
+$('#ov').addEventListener('click',e=>{const g=e.target.closest('.bk');if(g)spkInfo(g)});
+$('#ov').addEventListener('keydown',e=>{const g=e.target.closest('.bk');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();spkInfo(g)}});
+for(const s of ['#eqs','#cat','#det'])$(s).addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)showEq(b.dataset.k)});
+$('#eqdlg').addEventListener('click',e=>{if(e.target===e.currentTarget||e.target.closest('[data-close]'))e.currentTarget.close()});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(A.some(a=>a.id===h)&&h!==cur){cur=h;vw=0;render()}});
+summary();catalog();overview();render();
+}
+</script>
+</body>
+</html>
