@@ -82,6 +82,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .ops{display:block!important}
 .opw{display:flex;flex-direction:column;gap:6px}.opw .op{flex:1}
 .qb{border:1.5px solid var(--hot);background:transparent;color:var(--hot);border-radius:12px;padding:9px 12px;min-height:44px;cursor:pointer;font-weight:600;font-size:14px}
+.qb.pdf{background:var(--hot);color:#0b2230}.qb:disabled{opacity:.7}
 .qb:hover{background:rgba(94,200,245,.15)}
 .pre{font-size:12px;color:var(--amb);font-style:italic}
 .op{display:flex;flex-direction:column;gap:6px;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px;cursor:pointer;color:#fff}
@@ -103,10 +104,6 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   <h2>Propuesta seleccionada</h2>
   <p class="note" style="margin:8px 0 0">El cable, la canalización, los controles de volumen y la mano de obra están calculados para esta cantidad de bocinas.</p>
   <div class="ops" id="opts" role="group" aria-label="Opciones"></div>
-  <div class="tg" id="toggles">
-   <div><span class="l">Equipo de control en auditorios y gimnasio</span><button class="sw" data-ctl="yam">Consola Yamaha EMX5</button><button class="sw" data-ctl="epc">Amplificador EPCOM SF-2240UC (menor costo)</button></div>
-   <div><span class="l">Cableado del gimnasio en nivel 8</span><button class="sw" data-n8="cnl">Con canaleta</button><button class="sw" data-n8="neg">Cable negro por el alerón, sin canaleta</button></div>
-  </div>
  </div>
 </section>
 
@@ -138,6 +135,18 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .stage svg .bk{cursor:pointer}
 .stage svg .bk:hover rect,.stage svg .bk:focus-visible rect{stroke:#5ec8f5;stroke-width:.14}
 .stage svg .wv{pointer-events:none}
+.rkc{position:absolute;z-index:2;width:min(200px,40%);font-size:10.5px;line-height:1.25;color:#fff;background:rgba(20,22,26,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:2px solid #ffb547;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.5);overflow:hidden}
+.rkc:empty,.rkc.hid{display:none}
+.stage svg .rkb{cursor:pointer}.stage svg .rkb:hover rect,.stage svg .rkb:focus-visible rect{stroke:#fff;stroke-width:.12}
+.rkc .rh{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;border:0;background:#ffb547;color:#1e1400;font:700 12px "Space Grotesk",Inter,sans-serif;padding:5px 9px;cursor:pointer;text-align:left}
+.rkc ul{list-style:none;margin:0;padding:4px}
+.rkc li{display:flex;gap:7px;align-items:center;padding:3px 4px;border-radius:8px;cursor:pointer}
+.rkc li:hover{background:rgba(94,200,245,.18)}
+.rkc li img{width:22px;height:22px;object-fit:contain;background:#fff;border-radius:6px;flex:none}
+.rkc li i{width:22px;height:22px;flex:none;border-radius:6px;background:#3d424a;display:grid;place-items:center;font-style:normal;font-weight:700;color:#ffb547}
+.rkc li span b{display:block;font-size:11px}.rkc li span{opacity:.92}
+.rkc.min ul{display:none}
+@media(max-width:600px){.rkc{width:70%}}
 .legend{display:flex;align-items:center;gap:10px;padding:10px 16px;color:#dfe6ff;font-size:13px;flex-wrap:wrap}
 .ramp{height:10px;flex:1 1 160px;border-radius:5px;background:linear-gradient(90deg,#1b3b8f,#1e9bb0,#61d36b,#f6d43a,#ff7a2e,#ff3b4f)}
 .key{display:inline-flex;align-items:center;gap:6px}
@@ -170,8 +179,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     <div class="plan">
      <header><h3 id="aname"></h3><span id="ainfo"></span></header>
      <div class="views" id="views"></div>
-     <div class="stage"><img id="pimg" alt=""><canvas id="heat"></canvas><svg id="ov" role="group" aria-label="Bocinas en el plano"></svg></div>
-     <div class="legend"><span class="key"><i class="sp"></i>Bocina</span><span class="key"><i></i>Gabinete y canaleta</span><span>60 dB</span><div class="ramp"></div><span>95 dB</span></div>
+     <div class="stage"><img id="pimg" alt=""><canvas id="heat"></canvas><svg id="ov" role="group" aria-label="Bocinas en el plano"></svg><div id="rkc" class="rkc"></div></div>
+     <div class="legend"><span class="key"><i class="sp"></i>Bocina</span><span class="key"><i></i>Gabinete y canaleta</span><span class="key"><i style="width:10px;height:10px;border-radius:50%;background:#5ec8f5"></i>Vista en render</span><span>60 dB</span><div class="ramp"></div><span>95 dB</span></div>
      <div class="kpis" id="kpis"></div>
     </div>
     <p class="note">Simulación de referencia del sonido directo a la altura de una persona, a volumen de ambientación. No considera reflexiones ni el mobiliario. Medidas tomadas del plano arquitectónico.</p>
@@ -181,6 +190,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
      <span class="note">Inversión del área sin IVA</span>
      <div class="big" id="atot"></div>
      <ul class="desc" id="adesc"></ul>
+    </div>
+    <div class="card" id="rgal">
+     <h3>Vistas en render</h3>
+     <p class="note" style="margin:0 0 10px">Toca una vista o un punto azul del plano para verla.</p>
+     <div class="rts" id="rthumbs"></div>
     </div>
     <div class="card">
      <h3>Equipo de esta área</h3>
@@ -236,10 +250,6 @@ tr.sg td{font-weight:600;font-size:13px;color:var(--mut);background:var(--bg);pa
 <section class="band" id="presupuesto">
  <div class="wrap">
   <h2>Análisis de presupuesto</h2>
-  <div class="bsel" id="bsel">
-      <div><span class="l">Equipo de control</span><button class="sw" data-ctl="yam">Consola Yamaha EMX5</button><button class="sw" data-ctl="epc">EPCOM SF-2240UC</button></div>
-   <div><span class="l">Cableado nivel 8</span><button class="sw" data-n8="cnl">Con canaleta</button><button class="sw" data-n8="neg">Cable negro sin canaleta</button></div>
-  </div>
   <div class="sumg">
    <div class="bars" id="bbars"></div>
    <div><div class="scroll"><table class="bt" id="btab"></table></div><p class="note">Los importes de equipo no incluyen su instalación, que se agrupa en mano de obra.</p></div>
@@ -393,8 +403,30 @@ dialog::backdrop{background:rgba(6,34,46,.6)}
 .qt2{width:100%;border-collapse:collapse;font-size:13px}.qt2 th,.qt2 td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.qt2 td.n,.qt2 th.n{text-align:right;white-space:nowrap}.qt2 th{color:var(--mut);font-size:12px}
 .qf{margin-left:auto;max-width:360px;margin-top:14px}.qf div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}.qf div:last-child{font:700 19px "Space Grotesk",Inter,sans-serif;color:var(--hot);border:0}
 </style>
+<style>
+#rdlg{width:min(1100px,96vw)}
+.rv{position:relative}
+.nc{position:absolute;top:12px;right:12px;width:58px;height:58px;border-radius:50%;background:rgba(20,22,26,.78);border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.ncr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:3px}
+.ncr b{color:#fff;font:800 12px/1 Inter,sans-serif}
+.ncr i{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:18px solid #ff3b4f;margin-top:2px}
+.ncr::after{content:"";width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:14px solid #e8ecf2}.rv img{display:block;width:100%;height:auto;border-radius:10px}
+.rm{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;pointer-events:none}
+.rm i{position:relative;width:18px;height:26px;background:#111;border:2px solid #fff;border-radius:4px;box-shadow:0 0 0 3px rgba(94,200,245,.85)}
+.rm i::after{content:"";position:absolute;inset:-10px;border:2px solid #5ec8f5;border-radius:50%;animation:rping 1.8s ease-out infinite}
+.rm b{background:rgba(11,34,48,.88);color:#fff;font:600 12px Inter,sans-serif;padding:3px 8px;border-radius:999px;white-space:nowrap}
+@keyframes rping{0%{transform:scale(.5);opacity:1}100%{transform:scale(2.2);opacity:0}}
+.rts{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.rt{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:0;overflow:hidden;cursor:pointer;text-align:left;color:#fff;font-size:12px;line-height:1.25}
+.rt:hover{border-color:var(--hot)}.rt img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.rt span{display:block;padding:6px 8px}
+.stage svg .cam{cursor:pointer}.stage svg .cam:hover circle,.stage svg .cam:focus-visible circle{stroke:#fff}
+</style>
+<dialog id="rdlg" aria-labelledby="rtt">
+ <div class="dh"><h3 id="rtt"></h3><button class="xbtn" data-close aria-label="Cerrar">×</button></div>
+ <div class="db" id="rb"></div>
+</dialog>
 <dialog id="qdlg" aria-labelledby="qtt">
- <div class="dh"><h3 id="qtt"></h3><div class="row"><button class="btn sm" id="qcopy" style="border:1.5px solid var(--line);background:var(--soft);color:#fff;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer">Copiar</button><button class="xbtn" data-close aria-label="Cerrar">×</button></div></div>
+ <div class="dh"><h3 id="qtt"></h3><div class="row"><button class="btn sm" data-pdf style="border:1.5px solid var(--hot);background:var(--hot);color:#0b2230;font-weight:700;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer">PDF</button><button class="btn sm" id="qcopy" style="border:1.5px solid var(--line);background:var(--soft);color:#fff;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer">Copiar</button><button class="xbtn" data-close aria-label="Cerrar">×</button></div></div>
  <div class="db" id="qb"></div>
 </dialog>
 
@@ -427,6 +459,22 @@ const P={
 };
 // Precios unitarios de la cotización AUD-MTY-N9-001 (equipo, mano de obra), sin IVA
 const U={emx5:[21941.321333333337,4845.936],sf2240:[15098.988833333333,3334.746],vs6:[4545.105583333334,1003.827],sf685:[388.8908333333334,85.89],mh:[10534.48625,2326.635],xlr:[399.37716666666665,88.206],gab:[6180.335166666666,1364.982],ups:[14512.555583333333,3205.227],ch1:[563.9664166666666,124.557],kit:[276.73325,61.119],pdu:[1138.7451666666666,251.502],cab:[34.676998903508775,7.658723684210527],cnl:[101.875,22.5],cfg:[0,2200]};
+// Renders del cliente: cam = [u, v, ángulo] en metros del área (u desde el poniente, v desde el norte), marks = bocinas ilustradas en la imagen (% x, % y)
+// Norte real respecto al plano: el plano tiene el norte hacia arriba, girado unos 4° a la izquierda (comparado con Google Maps)
+const NOFF=4;
+const RND=[
+ {a:'gym',vw:0,img:'renders/n7-canchas-1.jpg',t:'Canchas vistas desde el sur',cam:[22.9,15,-90],marks:[]},
+ {a:'gym',vw:0,img:'renders/n7-canchas-2.jpg',t:'Canchas vistas desde el norte',cam:[22.9,1.2,90],marks:[]},
+ {a:'gym',vw:0,img:'renders/n7-gym-2.jpg',t:'Gimnasio planta baja · lockers y pasillo',cam:[14.5,6.5,-90],marks:[]},
+ {a:'gym',vw:0,img:'renders/n7-gym-3.jpg',t:'Gimnasio planta baja · zona de pesas',cam:[16,10,180],marks:[]},
+ {a:'gym',vw:0,img:'renders/n7-gym-4.jpg',t:'Gimnasio planta baja · vista hacia canchas',cam:[8,11,0],marks:[]},
+ {a:'gym',vw:0,img:'renders/n7-gym-5.jpg',t:'Gimnasio planta baja · racks y ventanal',cam:[12,13,180],marks:[]},
+ {a:'gym',vw:1,img:'renders/n8-gym-1.jpg',t:'Gimnasio planta alta · zona de pesas',cam:[15,9,180],marks:[]},
+ {a:'gym',vw:1,img:'renders/n8-gym-2.jpg',t:'Gimnasio planta alta · acceso desde el pasillo',cam:[-1.5,4,0],marks:[]},
+ {a:'gym',vw:1,img:'renders/n8-gym-3.jpg',t:'Gimnasio planta alta · acceso y cardio',cam:[6,4,180],marks:[]},
+ {a:'gym',vw:1,img:'renders/n8-gym-4.jpg',t:'Gimnasio planta alta · cardio y ventanal',cam:[5.5,12,-124],marks:[]},
+ {a:'gym',vw:1,img:'renders/n8-gym-5.jpg',t:'Gimnasio planta alta · acceso con torniquete',cam:[7.5,6.8,180],marks:[]}
+];
 const ENT={emx5:'3-5 días hábiles',vs6:'3-5 días hábiles',kit:'3-5 días hábiles',pdu:'5-7 días hábiles',cnl:'5-7 días hábiles',cfg:'Según programa'};
 const ent=k=>ENT[k]||'1-3 días hábiles';
 const VIAT=100000;
@@ -439,23 +487,23 @@ const OPT=[{id:'bas',n:'Básico',d:'Sonido ambiental con lo indispensable: 4 boc
 const REC={c:{pon:[8],ori:[8],av:[6],gym:[8,8,4]}};
 const N9=[1449,2493.992,1514,2541.008];
 const A=[
- {id:'pon',n:'Auditorio Poniente',lv:'Nivel 9',img:'planos/poniente.png',ib:[1455.4,2502.799,1471.1,2513.901],r:[1456.43,2503.83,1470.14,2512.875],w:'ns',lh:1.2,h:2.6,rk:{side:'w',f:.14,out:.45},base:{cab:330,cnl:36,cnlU:[95.08333333333333,21]},
+ {id:'pon',n:'Auditorio Poniente',lv:'Nivel 9',img:'planos/poniente.png',ib:[1455.4,2502.799,1471.1,2513.901],r:[1456.43,2503.83,1470.14,2512.875],w:'ns',lh:1.2,h:2.6,rk:{side:'w',f:.14,out:.45},q0:{cab:256,cnl:32},base:{cab:330,cnl:36,cnlU:[95.08333333333333,21]},
   gab:'Gabinete junto a la esquina norponiente, con no break y multicontacto'},
- {id:'ori',n:'Auditorios Oriente 1 y 2',lv:'Nivel 9',img:'planos/oriente.png',ib:[1489.4,2502.8,1506.3,2513.7],r:[1490.40,2503.78,1505.32,2512.70],sx:1497.85,split:true,w:'ns',lh:1.2,h:2.6,rk:{side:'e',f:.1,out:.35},base:{cab:228,cnl:37},
+ {id:'ori',n:'Auditorios Oriente 1 y 2',lv:'Nivel 9',img:'planos/oriente.png',ib:[1489.4,2502.8,1506.3,2513.7],r:[1490.40,2503.78,1505.32,2512.70],sx:1497.85,split:true,w:'ns',lh:1.2,h:2.6,rk:{side:'e',f:.1,out:.35},q0:{cab:184,cnl:33},base:{cab:228,cnl:37},
   gab:'Un solo equipo de control con un canal por sala: la sala que no se usa se silencia'},
- {id:'av',n:'Audiovisual',lv:'Nivel 9',img:'planos/audiovisual.png',ib:[1489.4,2511.899,1506.3,2521.001],r:[1490.40,2512.9,1505.35,2520.0],w:'ns',lh:1.2,h:2.6,rk:{side:'n',f:.955,out:.45},rk0:{side:'n',f:.047,out:.45},vol:1,fix:'sf2240',base:{cab:330,cnl:34},
+ {id:'av',n:'Audiovisual',lv:'Nivel 9',img:'planos/audiovisual.png',ib:[1489.4,2511.899,1506.3,2521.001],r:[1490.40,2512.9,1505.35,2520.0],w:'ns',lh:1.2,h:2.6,rk:{side:'n',f:.955,out:.45},rk0:{side:'n',f:.047,out:.45},vol:1,fix:'sf2240',q0:{cab:285,cnl:31},base:{cab:330,cnl:34},
   gab:'Gabinete junto a la esquina nororiente; volumen ajustable desde la pared'},
- {id:'gym',n:'Gimnasio y canchas',lv:'Niveles 7 y 8',img:'planos/gym.png',ib:[1478.7,2501.2,1506.45,2520.99],r:[1479.7,2502.0,1505.45,2519.99],lh:1.5,vol:1,base:{cab:640,cnl:150},
+ {id:'gym',n:'Gimnasio y canchas',lv:'Niveles 7 y 8',img:'planos/gym.png',ib:[1478.7,2501.2,1506.45,2520.99],r:[1479.7,2502.0,1505.45,2519.99],lh:1.5,vol:1,q0:{cab:511,cnl:131},base:{cab:640,cnl:150},
   views:[{lv:'Nivel 7',t:'gimnasio PB y canchas',img:'planos/gym7.png'},{lv:'Nivel 8',t:'gimnasio PA',img:'planos/gym.png'}],
   subs:[
-   {n:'Gimnasio planta baja',vw:0,h:3.5,rk:{side:'n',f:.25},r:[1478.9,2503.5,1499.5,2516.1],w:'ns',lh:1.5,zs:[0,0]},
-   {n:'Gimnasio planta alta',vw:1,h:4,rk:{side:'n',f:.22,up:1,lab:'Sube del gabinete (nivel 7)'},r:[1479.7,2502.0,1499.5,2519.9],w:'ns',lh:1.5,zs:[1,1]},
-   {n:'Canchas',vw:0,h:5.5,rk:{side:'w',f:.28,from:0,lab:'Viene del gabinete del gimnasio PB'},r:[1499.88,2504.06,1505.45,2519.99],w:'ew',lh:1.5,can:true,zs:[2,3]}],
+   {n:'Gimnasio planta baja',vw:0,h:3.5,rk:{side:'n',f:.25},r:[1478.9,2503.5,1499.5,2516.1],w:'ns',lh:1.5,zs:[0,0],pos:[[4.98,3.85,0,1,'columna, bajo la franja de madera'],[12.92,3.85,0,1,'columna, bajo la franja de madera'],[4.96,12.3,0,-1,'columna del muro sur'],[15.5,12.45,0,-1,'muro sur']]},
+   {n:'Gimnasio planta alta',vw:1,h:4,rk:{side:'n',f:.22,up:1,lab:'Sube del gabinete (nivel 7)'},r:[1479.7,2502.0,1499.5,2519.9],w:'ns',lh:1.5,zs:[1,1],pos:[[4.18,.2,0,1,'bajo el alerón de madera'],[12.06,.2,0,1,'bajo el alerón de madera'],[4.18,16,0,-1,'columna del muro sur'],[12.06,16,0,-1,'columna del muro sur']]},
+   {n:'Canchas',vw:0,h:5.5,rk:{side:'w',f:.28,from:0,lab:'Viene del gabinete del gimnasio PB'},r:[1499.88,2504.06,1505.45,2519.99],w:'ew',lh:1.5,can:true,zs:[2,3],pos:[[5.42,4.8,-1,0,'muro negro oriente, lado norte'],[5.42,11.1,-1,0,'muro negro oriente, lado sur']]}],
   gab:'Un solo gabinete en el gimnasio planta baja; el cable sube a planta alta y a canchas'}
 ];
 const K={hol:1.5,rk:3,baj:.6,fac:10,ent:4.5};
 let S={o:'bas',ctl:'yam',n8:'cnl'},cur=A[0].id,vw=0;
-try{const j=JSON.parse(localStorage.getItem('propAudio.v1')||'null');if(j&&OPT.some(o=>o.id===j.o))S=Object.assign(S,j)}catch(e){}
+
 try{const h=location.hash.slice(1);if(A.some(a=>a.id===h))cur=h}catch(e){}
 const save=()=>{try{localStorage.setItem('propAudio.v1',JSON.stringify(S))}catch(e){}};
 const opt=()=>OPT.find(o=>o.id===S.o);
@@ -474,6 +522,7 @@ function layout1(a,s){
  if(!n)return out;
  const tilt=t*Math.PI/180,ct=Math.cos(tilt),stt=Math.sin(tilt),inset=.15;
  const wall=(u,v,nx,ny,z)=>out.push({u,v,h:s.h,a:[nx*ct,ny*ct,-stt],z,t:s.t,si:0});
+ if(a.pos&&a.pos.length===n){a.pos.forEach(([u,v,nx,ny,m],i)=>{wall(u,v,nx,ny,i%2);out[out.length-1].m=m});return out}
  if(a.w==='ns'){
   const halves=a.sx?[[0,a.sx-a.r[0]],[a.sx-a.r[0],W]]:[[0,W]];
   const per=Math.max(1,Math.round(n/halves.length/2));
@@ -519,7 +568,7 @@ function route(a,cf){
   const W=b.r[2]-b.r[0],D=b.r[3]-b.r[1],P=2*(W+D),rk=b.rk,L=layout1(b,x);if(!L.length)continue;
   const s0=sOf(W,D,rk),hc=x.h+.3,FD=rk.from!=null?(FEED[si]||{d:16,hc:3.5}):null;
   const vert=FD?Math.max(0,hc-FD.hc):Math.max(0,hc-1.8)+(rk.up?K.ent:0),rise=FD?Math.max(0,FD.hc-1.8)+vert:vert,feed=FD?FD.d:(rk.out||0);
-  const at=L.map(p=>({t:per(W,D,p.u,p.v),dep:0,z:a.subs?b.zs[p.z]:p.z}));
+  const at=L.map(p=>{const dm=Math.min(p.v,D-p.v,p.u,W-p.u);return {t:per(W,D,p.u,p.v),dep:dm>.6?dm:0,pt:[p.u,p.v],z:a.subs?b.zs[p.z]:p.z}});
   for(const v of VA[si]||[]){const vu=Math.min(Math.max(v.u,0),W),vv=Math.min(Math.max(v.v,0),D),t=per(W,D,vu,vv),[pu,pv]=sxy(W,D,t,0);at.push({virt:v.j,t,dep:Math.hypot(v.u-pu,v.v-pv),vx:[v.u,v.v]})}
   const ts=[s0,...at.map(q=>q.t)].sort((p,q)=>p-q);let g=-1,gi=0;
   for(let i=0;i<ts.length;i++){const gap=((ts[(i+1)%ts.length]-ts[i])+P)%P||(ts.length===1?P:0);if(gap>g){g=gap;gi=i}}
@@ -529,7 +578,7 @@ function route(a,cf){
   const c=arc+vert+stub+(FD?0:feed);out.canM+=c;out.sub[si]=c;
   const ins=.12,pts=[],cs=[0,W,W+D,2*W+D,P].map(tt).filter(x=>x>.01&&x<arc-.01).sort((p,q)=>p-q);
   for(const x of [0,...cs,arc])pts.push(sxy(W,D,st0+x,ins));
-  const brs=at.filter(q=>q.virt!=null).map(q=>[sxy(W,D,q.t,ins),q.vx]);
+  const brs=[...at.filter(q=>q.virt!=null).map(q=>[sxy(W,D,q.t,ins),q.vx]),...at.filter(q=>q.virt==null&&q.dep).map(q=>[sxy(W,D,q.t,ins),q.pt])];
   const nv={n:[0,-1],s:[0,1],e:[1,0],w:[-1,0]}[rk.side],wp=sxy(W,D,s0,ins),ro=rk.out?rk.out+ins:0;
   out.draw.push({b,si,du:b.r[0]-a.ib[0],dv:a.ib[3]-b.r[3],pts,brs,wp,rack:[wp[0]+nv[0]*ro,wp[1]+nv[1]*ro],lab:rk.lab||'Gabinete',ext:!!(rk.up||rk.from!=null)});
   const dist=(p,q)=>((Math.sign(p.sd)===Math.sign(q.sd)||!p.sd||!q.sd)?Math.abs(p.sd-q.sd):Math.abs(p.sd)+Math.abs(q.sd))+p.dep+q.dep;
@@ -551,7 +600,7 @@ function build(a,o){
  const vol=a.vol?Object.values(zw).reduce((t,w)=>t+Math.max(1,Math.ceil(w/100-1e-9)),0):0;
  const spk=a.subs?a.subs.map((b,i)=>['vs6',cf[i].n,null,b.n]):[['vs6',cf[0].n,null,a.sx?`${cf[0].n/2} por sala`:'']];
  let can=R.canM;const neg=a.subs&&S.n8==='neg';if(neg)can-=R.sub[1];
- const cab=Math.round(a.base.cab*R.need/R0.need),cnl=Math.round(a.base.cnl*can/R0.canM);
+ const cab=a.q0?a.q0.cab:Math.round(a.base.cab*R.need/R0.need),cnl=a.q0?a.q0.cnl:Math.round(a.base.cnl*can/R0.canM);
  const g=[['Equipo de control y amplificación',[[ctl,1]]],['Bocinas y control de volumen',[...spk,['sf685',vol]]],['Micrófonos inalámbricos',[['mh',1],['xlr',2]]],['Gabinete, energía y respaldo',[['gab',1],['ups',1],['ch1',1],['kit',1],['pdu',1]]],
   ['Canalización y cableado',[['cab',cab,null,neg?'en nivel 8, cable negro sin canalización':''],['cnl',cnl,a.base.cnlU,neg?'solo nivel 7 y canchas':'']]],['Servicios',[['cfg',1]]]];
  return g.map(([t,it])=>[t,it.filter(x=>x[1]>0)]).filter(x=>x[1].length);
@@ -598,16 +647,30 @@ function area(){
   for(const [p0,p1] of d.brs)o2+=`<line x1="${d.du+p0[0]}" y1="${d.dv+p0[1]}" x2="${d.du+p1[0]}" y2="${d.dv+p1[1]}" stroke="#ffb547" stroke-width=".1" stroke-dasharray=".3 .15"/>`;
   const [rx,ry]=[d.du+d.rack[0],d.dv+d.rack[1]];
   if(d.wp[0]!==d.rack[0]||d.wp[1]!==d.rack[1])o2+=`<line x1="${d.du+d.wp[0]}" y1="${d.dv+d.wp[1]}" x2="${rx}" y2="${ry}" stroke="#ffb547" stroke-width=".16"/>`;
-  o2+=d.ext?`<circle cx="${rx}" cy="${ry}" r=".32" fill="#ffb547" stroke="#06222e" stroke-width=".06"/>`:`<rect x="${rx-.4}" y="${ry-.3}" width=".8" height=".6" rx=".08" fill="#ffb547" stroke="#06222e" stroke-width=".06"/>`;
-  const rt=rx>IW*.6,lab=neg?'Cable negro por el alerón, sin canaleta':d.lab;o2+=`<text x="${rt?rx-.6:rx+.6}" y="${ry+(ry>(oy+D/2)?-.45:.75)}" font-size=".42" text-anchor="${rt?'end':'start'}" fill="${stc}" font-family="Inter" font-weight="700" stroke="#20213a" stroke-width=".1" paint-order="stroke">${lab}</text>`}
+  o2+=d.ext?`<circle cx="${rx}" cy="${ry}" r=".32" fill="#ffb547" stroke="#06222e" stroke-width=".06"/>`:`<g class="rkb" data-rk="1" tabindex="0" role="button" aria-label="Ver equipo del gabinete"><rect x="${rx-.55}" y="${ry-.42}" width="1.1" height=".84" rx=".1" fill="#ffb547" stroke="#06222e" stroke-width=".06"/><text x="${rx}" y="${ry+.17}" font-size=".5" text-anchor="middle" fill="#1e1400" font-family="Inter" font-weight="800">i</text></g>`;
+  const rt=rx>IW*.6,lab=neg?'Cable negro por el alerón, sin canaleta':d.ext?d.lab:'Gabinete · toca para ver';o2+=`<text x="${rt?rx-.6:rx+.6}" y="${ry+(ry>(oy+D/2)?-.45:.75)}" font-size=".42" text-anchor="${rt?'end':'start'}" fill="${stc}" font-family="Inter" font-weight="700" stroke="#20213a" stroke-width=".1" paint-order="stroke">${lab}</text>`}
+ RND.forEach((r,ri)=>{if(r.a!==a.id||r.vw!==vw)return;const X=ox+r.cam[0],Y=oy+r.cam[1];
+  o2+=`<g class="cam" data-r="${ri}" tabindex="0" role="button" aria-label="Ver render: ${r.t}"><g transform="translate(${X} ${Y}) rotate(${r.cam[2]})"><path d="M0 0 L1.4 -.75 L1.4 .75 Z" fill="#5ec8f5" opacity=".45"/></g><circle cx="${X}" cy="${Y}" r=".42" fill="#5ec8f5" stroke="#0b2230" stroke-width=".08"/><circle cx="${X}" cy="${Y}" r=".16" fill="#0b2230"/></g>`});
  L.forEach((p,i)=>{if(a.subs&&!VIS(a.subs[p.si],vw))return;const X=ox+p.u,Y=oy+p.v,ang=Math.atan2(p.a[1],p.a[0])*180/Math.PI;
   o2+=wave(X,Y,ang,i);
   o2+=`<g class="bk" data-i="${i}" tabindex="0" role="button" aria-label="Bocina ${i+1}"><g transform="translate(${X} ${Y}) rotate(${ang})"><path d="M0 0 L1.1 -0.75 A1.35 1.35 0 0 1 1.1 0.75 Z" fill="#5ec8f5" opacity=".18"/><rect x="-.18" y="-.32" width=".36" height=".64" rx=".06" fill="#fff" stroke="#06222e" stroke-width=".05"/></g><text x="${X}" y="${Y+(p.a[1]<0?-.5:p.a[1]>0?.85:.2)}" font-size=".38" text-anchor="middle" fill="#fff" font-family="Inter" font-weight="600">${i+1}</text></g>`});
  svg.innerHTML=o2;
+ const mr=R.draw.find(d=>!d.ext&&VIS(d.b,vw)),rc=$('#rkc');
+ if(!mr){rc.innerHTML=''}else{
+  const X=(mr.du+mr.rack[0])/IW*100,Y=(mr.dv+mr.rack[1])/IH*100,ls2=lines(a,o),g=k=>ls2.filter(x=>x.k===k).reduce((t,x)=>t+x.q,0);
+  const ck=g('emx5')?'emx5':'sf2240',it=[[ck,ck==='emx5'?'Consola Yamaha EMX5':'Amplificador EPCOM SF-2240UC',ck==='emx5'?'Consola amplificada':'2 zonas, Bluetooth y USB']];
+  if(g('mh'))it.push(['mh',`${g('mh')*2} micrófonos inalámbricos`,`EP-592U/259H + ${g('xlr')} cables XLR`]);
+  it.push(['ups','No break 1500 VA','CyberPower'],['pdu','Multicontacto y charola','8 contactos · 1U']);
+  if(g('sf685'))it.push(['sf685',`${g('sf685')} controles de volumen`,'En muro']);
+  it.push(['cab',`Cable bocinas · ${g('cab')} m`,`${g('cnl')} m de canaleta${a.subs&&S.n8==='neg'?' (nivel 8 sin canaleta)':''}`]);
+  rc.style.left=X+'%';rc.style.top=Y+'%';rc.style.transform=`translate(${X>55?'calc(-100% - 14px)':'14px'},${Y>50?'calc(-100% - 10px)':'10px'})`;
+  rc.classList.toggle('hid',!rkOpen);rc.innerHTML=`<button class="rh" data-rkt aria-label="Cerrar">En el gabinete 12U <span>×</span></button><ul>${it.map(([k,t,d])=>`<li data-k="${k}">${P[k].id?`<img src="img/${P[k].id}.png" alt="">`:'<i>•</i>'}<span><b>${t}</b>${d}</span></li>`).join('')}</ul>`;
+ }
  const m=.6,vals=[];for(let j=0;j<G.chh;j++)for(let i=0;i<G.cw;i++){const x=(i+.5)*G.res,y=(j+.5)*G.res,v=G.g[j*G.cw+i];if(x>m&&y>m&&x<W-m&&y<D-m&&!Number.isNaN(v))vals.push(v)}
  vals.sort((p,q)=>p-q);const q=f=>vals[Math.floor(f*(vals.length-1))];
  const avg=10*Math.log10(vals.reduce((t,v)=>t+10**(v/10),0)/vals.length);
  $('#kpis').innerHTML=`<div><b>${L.length}</b><span>bocinas Yamaha VS6</span></div><div><b>${(m2(a)/L.length).toFixed(0)} m²</b><span>por bocina</span></div><div><b>${avg.toFixed(0)} dB</b><span>nivel promedio${a.subs?' (este nivel)':''}</span></div><div><b>±${((q(.95)-q(.05))/2).toFixed(1)} dB</b><span>uniformidad</span></div>`;
+ gallery();
  $('#atot').textContent=fmt(tot(a,o));
  const ls=lines(a,o),ctl=ls.find(x=>x.k==='emx5'||x.k==='sf2240'),vol=ls.find(x=>x.k==='sf685');
  const d=[a.subs?`${L.length} bocinas Yamaha VS6: ${a.subs.map((b,i)=>`${cf[i].n} en ${b.n.toLowerCase()}`).join(', ')}`:`${L.length} bocinas Yamaha VS6${a.sx?`, ${L.length/2} en cada sala`:''}`,
@@ -619,6 +682,17 @@ function area(){
  $('#eqs').innerHTML=ls.filter(x=>{if(seen[x.k]){seen[x.k].q+=x.q;return false}seen[x.k]=Object.assign({},x);return true}).map(x=>seen[x.k]).map(x=>{const p=P[x.k];return `<button class="eq" data-k="${x.k}">${p.id?`<img src="img/${p.id}.png" alt="">`:`<span class="ph">${p.svc?'Servicio':'Canalización'}</span>`}<span class="q">${x.q} ${p.um||'pza'}</span><b>${p.mo&&!p.svc&&x.k!=='cnl'?p.mo:p.n}</b></button>`}).join('');
 }
 
+function showR(i){
+ const r=RND[i];$('#rtt').textContent=r.t;
+ const h=r.cam[2]+90+NOFF;
+ $('#rb').innerHTML=`<div class="rv"><img src="${r.img}" alt="${r.t}"><span class="nc" title="Norte" aria-label="Norte"><span class="ncr" style="transform:rotate(${-h}deg)"><b>N</b><i></i></span></span></div>`;
+ $('#rdlg').showModal();
+}
+function gallery(){
+ const a=A.find(x=>x.id===cur),list=RND.map((r,i)=>[r,i]).filter(([r])=>r.a===a.id);
+ $('#rgal').style.display=list.length?'':'none';
+ $('#rthumbs').innerHTML=list.map(([r,i])=>`<button class="rt" data-r="${i}"><img src="${r.img}" alt="" loading="lazy"><span>${r.t}${r.marks.length?' · con bocinas':''}</span></button>`).join('');
+}
 function showEq(k,ctx){
  const p=P[k],o=opt();
  const where=A.map(a=>{const q=lines(a,o).filter(x=>x.k===k).reduce((t,x)=>t+x.q,0);return q?`${a.n} (${q})`:null}).filter(Boolean).join(', ');
@@ -633,7 +707,7 @@ function showEq(k,ctx){
 
 function options(){
  const o=OPT[0],b=brk(o);
- $('#opts').innerHTML=`<div class="sel1"><div><span class="on">Propuesta básica</span><p class="od">${o.d}</p><ul class="ol">${A.map(a=>`<li><b>${a.n}</b> · ${cfOf(a,o).reduce((t,x)=>t+x.n,0)} bocinas${a.subs?` (${a.subs.map((s2,i)=>`${cfOf(a,o)[i].n} ${s2.n.toLowerCase()}`).join(', ')})`:''}</li>`).join('')}</ul></div><div class="sr"><span class="note">Inversión total con IVA</span><b>${fmt(b.sub*1.16)}</b><span class="note">${fmt(b.sub)} sin IVA · ${spkN(o)} bocinas</span><span class="pre">*Versión preliminar</span><button class="qb" data-q="${o.id}">Ver cotización</button></div></div>`;
+ $('#opts').innerHTML=`<div class="sel1"><div><span class="on">Propuesta básica</span><p class="od">${o.d}</p><ul class="ol">${A.map(a=>`<li><b>${a.n}</b> · ${cfOf(a,o).reduce((t,x)=>t+x.n,0)} bocinas${a.subs?` (${a.subs.map((s2,i)=>`${cfOf(a,o)[i].n} ${s2.n.toLowerCase()}`).join(', ')})`:''}</li>`).join('')}</ul></div><div class="sr"><span class="note">Inversión total con IVA</span><b>${fmt(b.sub*1.16)}</b><span class="note">${fmt(b.sub)} sin IVA · ${spkN(o)} bocinas</span><span class="note">Consola Yamaha EMX5 · canaleta en todas las áreas</span><span class="pre">*Versión preliminar</span><button class="qb" data-q="${o.id}">Ver cotización</button><button class="qb pdf" data-pdf>Descargar cotización en PDF</button></div></div>`;
  document.querySelectorAll('[data-ctl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ctl===S.ctl));
  document.querySelectorAll('[data-n8]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n8===S.n8));
 }
@@ -692,22 +766,100 @@ function quoteOf(id){
  txt+=`\tSubtotal\t\t\t\t\t${b.sub.toFixed(2)}\n\tIVA 16 %\t\t\t\t\t${(b.sub*.16).toFixed(2)}\n\tTotal\t\t\t\t\t${(b.sub*1.16).toFixed(2)}\n`;
  $('#qtt').textContent=`Cotización preliminar · ${o.n}`;$('#qb').innerHTML=h;quoteOf.txt=txt;$('#qdlg').showModal();
 }
+// ----- exportar cotización en formato QTEK (PDF) -----
+let DL=null;
+try{window.claude?.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
+const libs={};
+const loadJS=src=>libs[src]||(libs[src]=new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete libs[src];ko(new Error('No se pudo cargar '+src))};document.head.appendChild(s)}));
+const dataURL=async src=>{const r=await fetch(src);if(!r.ok)throw new Error(src);const b=await r.blob();return await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)})};
+const QN='AUD-MTY-N9-001-B';
+async function buildPdf(){
+ await loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+ await loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');
+ const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'letter'});
+ const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),L=38,Rg=W-5,BL=[29,106,154];
+ const T=s=>String(s??'').replace(/[″“”]/g,'"').replace(/[–—]/g,'-').replace(/≈/g,'aprox.').replace(/→/g,'->').replace(/Ω/g,'ohm').replace(/×/g,'x');
+ const o=OPT[0],b=brk(o),logo=await dataURL('logo.png');
+ const ids=[...new Set(A.flatMap(a=>lines(a,o)).map(x=>P[x.k].id).filter(Boolean))],im={};
+ await Promise.all(ids.map(async id=>{try{im[id]=await dataURL(`lg/${id}.jpg`)}catch(e){}}));
+ const side=()=>{
+  doc.setFillColor(217,217,217);doc.rect(0,0,34,H,'F');
+  doc.setFillColor(192,0,0);doc.rect(34,0,2.4,62,'F');doc.setFillColor(42,161,214);doc.rect(34,62,2.4,128,'F');doc.setFillColor(89,89,89);doc.rect(34,190,2.4,H-190,'F');
+  doc.setTextColor(30,30,30);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('QTEK Computación SA de CV',12.5,112,{angle:90});
+  doc.setFontSize(13);doc.text('QCO010719JV9',20.5,92,{angle:90});
+  doc.setTextColor(0);
+ };
+ side();
+ doc.addImage(logo,'PNG',50,8,62,41.8);
+ doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(QN,Rg,17,{align:'right'});const qw=doc.getTextWidth(QN);doc.setFontSize(17);doc.text('Cotización No.',Rg-qw-5,17,{align:'right'});
+ const cl=[['Nombre:','INSIDE',1],['Dirección:','Padre Mier 276A'],['Col:','Centro'],['Ciudad:','C.P. 64000, Monterrey, N.L.'],["At'n:",'Ing. Garay']];
+ cl.forEach(([l,v,bd],i)=>{const y=31+i*4.2;doc.setFont('helvetica','bold');doc.setFontSize(bd?10:8);doc.text(l,166,y,{align:'right'});doc.setFont('helvetica','normal');doc.setFontSize(bd?10:8);doc.text(T(v),168,y)});
+ const fe=new Date().toLocaleDateString('es-MX',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+ doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text('Fecha:',L,62);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text(fe,L+15,62);
+ const cx=[L,156,177,Rg];
+ [['VENDEDOR'],['CONDICIONES DE','PAGO'],['VIGENCIA COTIZACIÓN']].forEach((h,i)=>{doc.setFillColor(...BL);doc.rect(cx[i],65,cx[i+1]-cx[i],7,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(h.length>1?6.5:7.5);h.forEach((t,j)=>doc.text(t,(cx[i]+cx[i+1])/2,h.length>1?67.8+j*2.7:69.6,{align:'center'}))});
+ doc.setTextColor(0);doc.setDrawColor(60);doc.setLineWidth(.2);for(let i=0;i<3;i++)doc.rect(cx[i],72.5,cx[i+1]-cx[i],7);
+ doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.text('Eligio Silvestre Gutiérrez',(cx[0]+cx[1])/2,75.3,{align:'center'});doc.text('eligio.silvestre@qteksolucionesti.com',(cx[0]+cx[1])/2,78.3,{align:'center'});
+ doc.text('Por definir',(cx[1]+cx[2])/2,76.8,{align:'center'});doc.text('7 días',(cx[2]+cx[3])/2,76.8,{align:'center'});
+ doc.setFontSize(8);doc.text('En respuesta a su solicitud, nos es grato someter a su amable consideración la siguiente cotización por:',(L+Rg)/2,85,{align:'center'});
+ doc.setFont('helvetica','bold');doc.setFontSize(9);const pl=doc.splitTextToSize('PROYECTO: SUMINISTRO E INSTALACIÓN DE SISTEMA DE AUDIO AMBIENTAL - NIVELES 7, 8 Y 9 · PROPUESTA BÁSICA',Rg-L-6),bh=4+pl.length*4.2;
+ doc.setFillColor(...BL);doc.rect(L,88,Rg-L,bh,'F');doc.setTextColor(255);doc.text(pl,(L+Rg)/2,92.6,{align:'center'});doc.setTextColor(0);
+ const body=[];
+ A.forEach((a,ai)=>{
+  body.push([{content:T(`${ai+1}. ${a.n.toUpperCase()} - ${a.lv.toUpperCase()}`),colSpan:4,styles:{fillColor:[217,217,217],fontStyle:'bold',halign:'left'}},{content:fmt(tot(a,o)),styles:{fillColor:[217,217,217],fontStyle:'bold',halign:'right'}},{content:'',styles:{fillColor:[217,217,217]}}]);
+  for(const [g,it] of build(a,o))for(const [k,q,u,nt] of it){const p=P[k],[pu,mo]=u||U[k],um=p.um==='m'?'METRO':p.svc?'SERV':'PZA';
+   const desc=T(p.svc?p.n:`Suministro e instalación${p.um==='m'?' por metro':''} de ${p.n}\n${p.b?`Marca: ${p.b}  |  `:''}Modelo: ${p.mo}${nt?`\n${nt}`:''}`);
+   const has=p.id&&im[p.id];
+   body.push([String(q),um,{content:desc,img:has?p.id:null,styles:has?{cellPadding:{left:17,right:2,top:1.5,bottom:1.5},minCellHeight:14}:{}},fmt(pu+mo),fmt(q*(pu+mo)),T(ent(k))]);
+  }});
+ body.push([{content:'VIÁTICOS Y GASTOS DE TRASLADO',colSpan:4,styles:{fillColor:[217,217,217],fontStyle:'bold'}},{content:fmt(VIAT),styles:{fillColor:[217,217,217],fontStyle:'bold',halign:'right'}},{content:'',styles:{fillColor:[217,217,217]}}]);
+ body.push(['1','SERV','Viáticos y gastos de traslado',fmt(VIAT),fmt(VIAT),'N/A']);
+ doc.autoTable({startY:88+bh,rowPageBreak:'avoid',margin:{left:L,right:W-Rg,top:12,bottom:12},theme:'grid',
+  head:[['CANT','UM.','DESCRIPCIÓN / FOTOGRAFÍA','PRECIO LISTA UNIT.','PRECIO TOTAL','T. ENTREGA']],body,
+  styles:{font:'helvetica',fontSize:7.3,cellPadding:1.5,valign:'middle',lineColor:[60,60,60],lineWidth:.15,textColor:[20,20,20]},
+  headStyles:{fillColor:BL,textColor:255,fontStyle:'bold',halign:'center',fontSize:6,cellPadding:1},
+  columnStyles:{0:{cellWidth:9,halign:'center'},1:{cellWidth:13,halign:'center',fontSize:6.5},2:{cellWidth:'auto'},3:{cellWidth:22,halign:'right'},4:{cellWidth:24,halign:'right',fontStyle:'bold'},5:{cellWidth:17,halign:'center',fontSize:6.5}},
+  didDrawCell:d=>{const id=d.section==='body'&&d.cell.raw&&d.cell.raw.img;if(id){const s=Math.min(12,d.cell.height-2.5);doc.addImage(im[id],'JPEG',d.cell.x+2,d.cell.y+(d.cell.height-s)/2,s,s)}},
+  didDrawPage:dd=>{if(dd.pageNumber>1)side();doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(120);doc.text(`Cotización ${QN} · página ${dd.pageNumber}`,Rg,H-5,{align:'right'});doc.setTextColor(0)}});
+ let y=doc.lastAutoTable.finalY+7;
+ if(y>H-55){doc.addPage();side();y=20}
+ doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.text('Notas Comerciales',L+1,y);doc.setFont('helvetica','normal');doc.setFontSize(7.8);
+ ['Este producto esta cotizado en moneda nacional','Precios sujetos a cambio sin previo aviso','Vigencia de esta cotización:  7 días','Los precios unitarios no incluyen IVA','Los precios pueden variar según el tipo de cambio','El tiempo de entrega esta sujeto a disponibilidad en el momento de la solicitud'].forEach((t,i)=>doc.text(t,L+1,y+4.6+i*4.2));
+ [['Subtotal',b.sub],['IVA',b.sub*.16],['Total',b.sub*1.16]].forEach(([l,v],i)=>{const yy=y-3+i*5.6;doc.setFillColor(217,217,217);doc.rect(152,yy,24,4.8,'F');if(i!==1)doc.rect(178,yy,25,4.8,'F');
+  doc.setFont('helvetica','bold');doc.setFontSize(i===1?8.5:9.5);doc.text(l,164,yy+3.5,{align:'center'});doc.setFontSize(9);doc.text(fmt(v),201.5,yy+3.5,{align:'right'})});
+ let fy=y+40;if(fy>H-14){doc.addPage();side();fy=24}
+ doc.setDrawColor(0);doc.line(155,fy-6,200,fy-6);doc.setFillColor(...BL);doc.rect(155,fy-4.5,45,5.5,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text('Firma del vendedor',177.5,fy-.7,{align:'center'});doc.setTextColor(0);
+ return doc.output('blob');
+}
+async function exportPdf(btn){
+ const t0=btn.textContent;btn.disabled=true;btn.textContent='Generando PDF…';
+ try{const blob=await buildPdf(),fn=`Cotizacion ${QN} Propuesta basica.pdf`;
+  if(DL){await DL.save({filename:fn,data:blob});btn.textContent='PDF listo'}
+  else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);btn.textContent='PDF descargado'}
+ }catch(e){btn.textContent=e&&e.code==='declined'?'Descarga cancelada':'No se pudo generar'}
+ setTimeout(()=>{btn.textContent=t0;btn.disabled=false},2500);
+}
+
 const all=()=>{options();budget();summary();area();save()};
-const go=id=>{cur=id;vw=0;area();try{history.replaceState(null,'','#'+id)}catch(e){}};
+let rkOpen=false;
+const go=id=>{cur=id;vw=0;rkOpen=false;area();try{history.replaceState(null,'','#'+id)}catch(e){}};
 
 $('#tabs').innerHTML=A.map(a=>`<button class="tab" data-a="${a.id}">${a.n}</button>`).join('');
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)go(b.dataset.a)});
 $('#views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){vw=+b.dataset.v;area()}});
 $('#opts').addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){quoteOf(q.dataset.q);return}const b=e.target.closest('[data-o]');if(b){S.o=b.dataset.o;all()}});
-$('#bsel').addEventListener('click',e=>{const b=e.target.closest('[data-o],[data-ctl],[data-n8]');if(!b)return;if(b.dataset.o)S.o=b.dataset.o;if(b.dataset.ctl)S.ctl=b.dataset.ctl;if(b.dataset.n8)S.n8=b.dataset.n8;all()});
-$('#toggles').addEventListener('click',e=>{const b=e.target.closest('[data-ctl],[data-n8]');if(!b)return;if(b.dataset.ctl)S.ctl=b.dataset.ctl;if(b.dataset.n8)S.n8=b.dataset.n8;all()});
 document.querySelectorAll('#ov9,#ov8,#ov7').forEach(s=>s.addEventListener('click',e=>{const g=e.target.closest('[data-a]');if(g){go(g.dataset.a);$('#areas').scrollIntoView({behavior:'smooth'})}}));
-const spkInfo=g=>{const a=A.find(x=>x.id===cur),L=layout(a,cfOf(a,opt())),i=+g.dataset.i,p=L[i],sub=a.subs?a.subs[p.si].n+' · ':'';showEq('vs6',`Bocina ${i+1} de ${L.length} · ${a.n} · ${sub}montaje en muro a ${p.h.toFixed(1)} m`)};
-$('#ov').addEventListener('click',e=>{const g=e.target.closest('.bk');if(g)spkInfo(g)});
+const spkInfo=g=>{const a=A.find(x=>x.id===cur),L=layout(a,cfOf(a,opt())),i=+g.dataset.i,p=L[i],sub=a.subs?a.subs[p.si].n+' · ':'';showEq('vs6',`Bocina ${i+1} de ${L.length} · ${a.n} · ${sub}${p.m||'montaje en muro'} a ${p.h.toFixed(1)} m`)};
+$('#ov').addEventListener('click',e=>{const cm=e.target.closest('[data-r]');if(cm){showR(+cm.dataset.r);return}if(e.target.closest('[data-rk]')){rkOpen=!rkOpen;$('#rkc').classList.toggle('hid',!rkOpen);return}const g=e.target.closest('.bk');if(g)spkInfo(g)});
+$('#ov').addEventListener('keydown',e=>{if(e.target.closest('[data-rk]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();rkOpen=!rkOpen;$('#rkc').classList.toggle('hid',!rkOpen)}});
 $('#ov').addEventListener('keydown',e=>{const g=e.target.closest('.bk');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();spkInfo(g)}});
 for(const s of ['#eqs','#cat','#det'])$(s).addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)showEq(b.dataset.k)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pdf]');if(b)exportPdf(b)});
+$('#rthumbs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)showR(+b.dataset.r)});
+$('#rdlg').addEventListener('click',e=>{if(e.target===e.currentTarget||e.target.closest('[data-close]'))e.currentTarget.close()});
 $('#qdlg').addEventListener('click',e=>{if(e.target===e.currentTarget||e.target.closest('[data-close]'))e.currentTarget.close()});
 $('#qcopy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(quoteOf.txt);e.target.textContent='Copiada'}catch(err){e.target.textContent='No se pudo copiar'}setTimeout(()=>e.target.textContent='Copiar',1800)});
+$('#rkc').addEventListener('click',e=>{if(e.target.closest('[data-rkt]')){rkOpen=false;e.currentTarget.classList.add('hid');return}const li=e.target.closest('[data-k]');if(li)showEq(li.dataset.k,'Va en el gabinete de '+A.find(x=>x.id===cur).n)});
 $('#eqdlg').addEventListener('click',e=>{if(e.target===e.currentTarget||e.target.closest('[data-close]'))e.currentTarget.close()});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(A.some(a=>a.id===h)&&h!==cur){cur=h;vw=0;area()}});
 catalog();overview();all();
