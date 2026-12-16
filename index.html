@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Propuesta de audio ambiental</title>
-<meta name="claude:search" content="Presentación para cliente de una propuesta de sistema de audio ambiental en auditorios, sala audiovisual, gimnasio y canchas. Muestra cada área sobre su plano con la ubicación de bocinas, gabinete y canalización, una simulación sencilla de cobertura en decibeles, la ficha de cada equipo con foto y características, los importes por área con IVA y los puntos clave a revisar antes de instalar.">
+<meta name="claude:search" content="Presentación para cliente de una propuesta de sistema de audio ambiental en auditorios, sala audiovisual, gimnasio y canchas, con cuatro opciones de cantidad de bocinas (básica, media, recomendada y plus) y una tabla comparativa de en qué rubros se concentra el presupuesto. Muestra cada área sobre su plano con la ubicación de bocinas, gabinete y canalización, una simulación sencilla de cobertura en decibeles, la ficha de cada equipo con foto y características, los importes por área con IVA y los puntos clave a revisar antes de instalar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +38,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .top nav a:hover{background:linear-gradient(180deg,rgba(94,200,245,.45),rgba(94,200,245,.18));border-color:rgba(94,200,245,.8)}
 @media(max-width:600px){.top img{height:40px}}
 </style>
-<header class="top"><div class="wrap"><img src="logo.png" alt="QTEK"><nav aria-label="Secciones"><a href="#areas">Áreas</a><a href="#resumen">Inversión</a><a href="#equipo">Equipo</a><a href="#planos">Planos</a><a href="#revisar">Puntos a revisar</a><a href="#condiciones">Condiciones</a></nav></div></header>
+<header class="top"><div class="wrap"><img src="logo.png" alt="QTEK"><nav aria-label="Secciones"><a href="#opciones">Opciones</a><a href="#areas">Áreas</a><a href="#presupuesto">Presupuesto</a><a href="#resumen">Inversión</a><a href="#equipo">Equipo</a><a href="#planos">Planos</a><a href="#revisar">Puntos a revisar</a><a href="#condiciones">Condiciones</a></nav></div></header>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:end}
@@ -59,15 +59,48 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   <div>
    <p class="kick">Propuesta técnica y económica · Cotización AUD-MTY-N9-001</p>
    <h1>Audio ambiental para auditorios, audiovisual, gimnasio y canchas</h1>
-   <p class="sub">Sonido uniforme a volumen cómodo en cada área, con bocinas de pared Yamaha, micrófonos inalámbricos y un gabinete de control por área. Recorre cada espacio sobre su plano y toca cualquier bocina o equipo para ver su ficha.</p>
+   <p class="sub">Sonido uniforme a volumen cómodo en cada área, con bocinas de pared Yamaha, micrófonos inalámbricos y un gabinete de control por área. Elige una de las cuatro opciones, recorre cada espacio sobre su plano y toca cualquier bocina o equipo para ver su ficha.</p>
    <div class="meta">
     <div><b>Cliente</b>INSIDE</div>
     <div><b>Atención</b>Ing. Garay</div>
     <div><b>Ubicación</b>Padre Mier 276A, Centro, Monterrey, N.L.</div>
-    <div><b>Fecha</b>15/12/2026</div>
+    <div><b>Fecha</b>16/12/2026</div>
    </div>
   </div>
   <div class="tot" id="tot"></div>
+ </div>
+</section>
+
+<style>
+.ops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:900px){.ops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opw{display:flex;flex-direction:column;gap:6px}.opw .op{flex:1}
+.qb{border:1.5px solid var(--hot);background:transparent;color:var(--hot);border-radius:12px;padding:9px 12px;min-height:44px;cursor:pointer;font-weight:600;font-size:14px}
+.qb:hover{background:rgba(94,200,245,.15)}
+.pre{font-size:12px;color:var(--amb);font-style:italic}
+.op{display:flex;flex-direction:column;gap:6px;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px;cursor:pointer;color:#fff}
+.op:hover{border-color:var(--hot)}
+.op[aria-pressed=true]{border-color:var(--hot);background:linear-gradient(180deg,rgba(94,200,245,.22),var(--card));box-shadow:0 10px 26px -14px var(--hot)}
+.op .on{font:700 21px/1.1 "Space Grotesk",Inter,sans-serif}
+.op .on i{font:600 11px Inter,sans-serif;font-style:normal;background:var(--hot);color:var(--on);border-radius:999px;padding:2px 8px;vertical-align:middle;margin-left:4px}
+.op .od{font-size:14px;color:var(--mut);flex:1}
+.op .oq{font-size:14px;font-weight:600}
+.op b{font:700 clamp(20px,2.2vw,26px)/1.1 "Space Grotesk",Inter,sans-serif;color:var(--hot)}
+.tg{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px}
+.tg>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tg span.l{font-size:14px;color:var(--mut);width:100%}
+.sw{border:1.5px solid var(--line);background:var(--card);color:#fff;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:14px}
+.sw[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--on);font-weight:600}
+</style>
+<section class="band" id="opciones" style="padding-top:0">
+ <div class="wrap">
+  <h2>Opciones de la propuesta</h2>
+  <p class="note" style="margin:8px 0 0">Las opciones cambian la cantidad de bocinas; el cable, la canalización, los controles de volumen, la mano de obra y el presupuesto se recalculan con ellas.</p>
+  <div class="ops" id="opts" role="group" aria-label="Opciones"></div>
+  <div class="tg" id="toggles">
+   <div><span class="l">Equipo de control en auditorios y gimnasio</span><button class="sw" data-ctl="yam">Consola Yamaha EMX5</button><button class="sw" data-ctl="epc">Amplificador EPCOM SF-2240UC (menor costo)</button></div>
+   <div><span class="l">Cableado del gimnasio en nivel 8</span><button class="sw" data-n8="cnl">Con canaleta</button><button class="sw" data-n8="neg">Cable negro por el alerón, sin canaleta</button></div>
+  </div>
  </div>
 </section>
 
@@ -81,9 +114,16 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .plan header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;color:#fff;flex-wrap:wrap}
 .plan header h3{font-size:22px}
 .plan header span{font-size:13px;color:#c9d3ff}
-.views{display:flex;gap:6px;padding:0 16px 10px}
-.views button{border:1px solid #4a4d78;background:transparent;color:#dfe6ff;border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer;font-size:14px}
-.views button[aria-pressed=true]{background:#fff;color:#20213a}
+.views{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;margin:0 16px 12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px}
+.views .vl{color:#fff;font:700 15px "Space Grotesk",Inter,sans-serif;margin-right:4px}
+.views button{position:relative;border:0;border-radius:12px;padding:11px 18px;min-height:48px;cursor:pointer;font:700 16px "Space Grotesk",Inter,sans-serif;display:inline-flex;align-items:center;gap:8px}
+.views button[aria-pressed=false]{background:#ffb547;color:#1e1400;animation:vpulse 1.8s ease-out infinite}
+.views button[aria-pressed=false]::after{content:"👆";font-size:16px;animation:vtap 1.2s ease-in-out infinite}
+.views button[aria-pressed=false]:hover{background:#ffc871;animation:none}
+.views button[aria-pressed=true]{background:#5ec8f5;color:#0b2230;box-shadow:0 0 0 3px #fff}
+.views button[aria-pressed=true]::before{content:"✓";font-weight:700}
+@keyframes vpulse{0%{box-shadow:0 0 0 0 rgba(255,181,71,.75)}70%{box-shadow:0 0 0 14px rgba(255,181,71,0)}100%{box-shadow:0 0 0 0 rgba(255,181,71,0)}}
+@keyframes vtap{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .stage{position:relative;width:100%}
 .stage img{display:block;width:100%;height:auto}
 .stage canvas{position:absolute;opacity:.6;pointer-events:none}
@@ -161,7 +201,7 @@ td.n{text-align:right;white-space:nowrap}
 td img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:6px;cursor:pointer}
 tr.sg td{font-weight:600;font-size:13px;color:var(--mut);background:var(--bg);padding-top:10px}
 .lk{background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;font-weight:500}
-.sumg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;margin-top:18px}
+.sumg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px;margin-top:18px}
 @media(max-width:860px){.sumg{grid-template-columns:minmax(0,1fr)}}
 .bars{display:flex;flex-direction:column;gap:12px}
 .bars .l{display:flex;justify-content:space-between;gap:10px;font-size:15px}
@@ -175,9 +215,36 @@ tr.sg td{font-weight:600;font-size:13px;color:var(--mut);background:var(--bg);pa
 .fin div:last-child{border:0;font-size:20px}
 .fin div:last-child b{color:var(--hot);font-size:26px}
 </style>
+<style>
+.bsel{display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:14px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.bsel>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bsel .l{font-size:14px;color:var(--mut);width:100%}
+.bfind{font:700 clamp(20px,2.4vw,28px)/1.2 "Space Grotesk",Inter,sans-serif;margin:10px 0 0;max-width:60ch}
+.bt{width:100%;border-collapse:collapse;font-size:14px;margin-top:18px}
+.bt th,.bt td{padding:8px 10px;border-bottom:1px solid var(--line)}
+.bt th{color:#fff;font-size:13px}
+.bt .sel{background:rgba(94,200,245,.16)}
+.bt th.sel{color:var(--hot)}
+.bt tr.st td{font-weight:700;font-family:"Space Grotesk",Inter,sans-serif;font-size:15px}
+.bt tr.qt td{font-weight:600}
+</style>
+<section class="band" id="presupuesto">
+ <div class="wrap">
+  <h2>Análisis de presupuesto</h2>
+  <div class="bsel" id="bsel">
+   <div><span class="l">Opción de instalación</span><span id="bopt" class="row"></span></div>
+   <div><span class="l">Equipo de control</span><button class="sw" data-ctl="yam">Consola Yamaha EMX5</button><button class="sw" data-ctl="epc">EPCOM SF-2240UC</button></div>
+   <div><span class="l">Cableado nivel 8</span><button class="sw" data-n8="cnl">Con canaleta</button><button class="sw" data-n8="neg">Cable negro sin canaleta</button></div>
+  </div>
+  <div class="sumg">
+   <div class="bars" id="bbars"></div>
+   <div><div class="scroll"><table class="bt" id="btab"></table></div><p class="note">La columna resaltada es la opción elegida. Los importes de equipo no incluyen su instalación, que se agrupa en mano de obra. Viáticos iguales en todas las opciones.</p></div>
+  </div>
+ </div>
+</section>
+
 <section class="band" id="resumen" style="background:var(--card)">
  <div class="wrap">
-  <h2>Inversión por área</h2>
+  <h2 id="rtit">Inversión por área</h2>
   <div class="sumg">
    <div class="bars" id="bars"></div>
    <div class="fin" id="fin"></div>
@@ -242,12 +309,12 @@ tr.sg td{font-weight:600;font-size:13px;color:var(--mut);background:var(--bg);pa
  <div class="wrap">
   <h2>Puntos clave a revisar</h2>
   <ul class="chk">
+   <li>Nivel 8: definir con los renders si el cable va en canaleta o en cable negro por el alerón, y en qué muros quedan las bocinas del gimnasio.</li>
+   <li>Nivel 9: llevar las trayectorias por el fondo de cada sala, dentro del cajillo.</li>
+   <li>Auditorios Oriente 1 y 2: un solo equipo de control con un canal por sala; cuando se use una sola sala, la otra se silencia.</li>
+   <li>Canchas: bocinas a media altura, sobre la losa entre el nivel 7 y el 8; confirmar muro o estructura para el anclaje.</li>
    <li>Confirmar la altura libre de cada área y si lleva plafón, para fijar la altura final de las bocinas.</li>
-   <li>Validar en sitio la ubicación de cada gabinete y la trayectoria de canaleta marcada en los planos.</li>
-   <li>Auditorios Oriente 1 y 2: confirmar si el elemento central es muro móvil y cómo se usarán las salas.</li>
-   <li>Canchas: confirmar el muro o estructura donde se anclarán las bocinas a la altura del nivel 8.</li>
-   <li>Definir horario y accesos para trabajar en cada área sin interrumpir su uso.</li>
-   <li>Cualquier cambio de ubicación de bocinas o de trayectoria se revisa en conjunto antes de instalar.</li>
+   <li>Validar en sitio la ubicación de cada gabinete y la trayectoria marcada en los planos antes de instalar.</li>
   </ul>
   <div class="nin"><b>No incluido en esta propuesta</b>
    <p>Contacto eléctrico dedicado de 127 V con tierra física para cada gabinete, obra civil (ranuras, resanes y pintura) y rejillas de protección contra balonazos para las bocinas de canchas. Se pueden cotizar por separado si se requieren.</p>
@@ -263,6 +330,8 @@ tr.sg td{font-weight:600;font-size:13px;color:var(--mut);background:var(--bg);pa
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .ct{background:var(--deep);color:#fff;border-radius:16px;padding:18px;border-top:4px solid var(--hot)}
 .ct .role{color:var(--hot);font-weight:600}
+.pj{display:flex;flex-direction:column;gap:12px}.pj .pt{font-size:18px!important;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:8px}
+.pp{display:flex;flex-direction:column;gap:2px}.pp .pk{font-size:12px;color:var(--mut);text-transform:none}.pp b{font-size:20px!important}.pp a{font-size:14px;overflow-wrap:anywhere}
 footer{background:var(--deep);color:#fff;padding:18px max(4vw,16px);font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}footer img{height:44px;background:#fff;border-radius:8px;padding:3px 8px}
 .ct b{font-family:"Space Grotesk";font-size:22px;display:block}
 .ct dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;font-size:15px}
@@ -279,16 +348,19 @@ footer{background:var(--deep);color:#fff;padding:18px max(4vw,16px);font-size:14
     <li>Precios sujetos a cambio sin previo aviso y a variaciones del tipo de cambio.</li>
     <li>El tiempo de entrega está sujeto a disponibilidad al momento de la orden; los tiempos por equipo se indican en el detalle de cada área.</li>
     <li>Incluye configuración, ecualización, pruebas y puesta en marcha por área, y viáticos y gastos de traslado del proyecto.</li>
+    <li>La opción Recomendado corresponde a la cotización AUD-MTY-N9-001; la opción elegida se formaliza en una cotización actualizada.</li>
    </ul>
-   <div class="team">
-    <div class="ct"><b>Leobardo Javier Simental</b><span class="role">Director de proyectos</span><dl><dt>Empresa</dt><dd>QTEK COMPUTACIÓN</dd><dt>Correo</dt><dd><a href="mailto:leobardo@qteksolucionesti.com">leobardo@qteksolucionesti.com</a></dd></dl></div>
-    <div class="ct"><b>Eligio Silvestre</b><span class="role">Analista de proyectos</span><dl><dt>Empresa</dt><dd>QTEK COMPUTACIÓN</dd><dt>Correo</dt><dd><a href="mailto:eligio.silvestre@qteksolucionesti.com">eligio.silvestre@qteksolucionesti.com</a></dd></dl></div>
+   <div class="ct pj">
+    <b class="pt">Proyecto elaborado por:</b>
+    <div class="pp"><b>Leobardo Javier Simental</b><span class="role">Director de proyectos · QTEK COMPUTACIÓN</span><a href="mailto:leobardo@qteksolucionesti.com">leobardo@qteksolucionesti.com</a></div>
+    <div class="pp"><b>Eligio Silvestre</b><span class="role">Analista de proyectos · QTEK COMPUTACIÓN</span><a href="mailto:eligio.silvestre@qteksolucionesti.com">eligio.silvestre@qteksolucionesti.com</a></div>
    </div>
   </div>
  </div>
 </section>
 
-<footer><div class="wrap"><img src="logo.png" alt="QTEK"><span><b>QTEK COMPUTACIÓN</b> · Leobardo Javier Simental, Director de proyectos · Eligio Silvestre, Analista de proyectos</span><span style="opacity:.75">Cotización AUD-MTY-N9-001 · 15/12/2026</span></div></footer>
+
+<footer><div class="wrap"><img src="logo.png" alt="QTEK"><span><b>Elaborado por:</b> Eligio Silvestre · <b>Para:</b> QTEK COMPUTACIÓN</span><span style="opacity:.8">Cotización AUD-MTY-N9-001 · 16/12/2026</span></div></footer>
 
 <style>
 dialog{border:0;border-radius:18px;padding:0;background:var(--card);color:var(--ink);width:min(760px,94vw);max-height:92vh}
@@ -306,6 +378,21 @@ dialog::backdrop{background:rgba(6,34,46,.6)}
 .kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:500}
 .ctx{background:var(--hot);color:var(--on);border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 12px}
 </style>
+<style>
+#qdlg{width:min(1040px,96vw)}
+.qh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:flex-start;margin-bottom:12px}
+.qh img{height:56px;background:#fff;border-radius:8px;padding:4px 8px}
+.qh dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font-size:14px}.qh dt{color:var(--mut)}.qh dd{margin:0}
+.wm{border:1.5px dashed var(--amb);color:var(--amb);border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 12px}
+.qa{font:700 17px "Space Grotesk",Inter,sans-serif;margin:16px 0 4px;display:flex;justify-content:space-between;gap:10px}
+.qt2{width:100%;border-collapse:collapse;font-size:13px}.qt2 th,.qt2 td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.qt2 td.n,.qt2 th.n{text-align:right;white-space:nowrap}.qt2 th{color:var(--mut);font-size:12px}
+.qf{margin-left:auto;max-width:360px;margin-top:14px}.qf div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}.qf div:last-child{font:700 19px "Space Grotesk",Inter,sans-serif;color:var(--hot);border:0}
+</style>
+<dialog id="qdlg" aria-labelledby="qtt">
+ <div class="dh"><h3 id="qtt"></h3><div class="row"><button class="btn sm" id="qcopy" style="border:1.5px solid var(--line);background:var(--soft);color:#fff;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer">Copiar</button><button class="xbtn" data-close aria-label="Cerrar">×</button></div></div>
+ <div class="db" id="qb"></div>
+</dialog>
+
 <dialog id="eqdlg" aria-labelledby="eqt">
  <div class="dh"><h3 id="eqt"></h3><button class="xbtn" data-close aria-label="Cerrar">×</button></div>
  <div class="db" id="eqb"></div>
@@ -315,6 +402,7 @@ dialog::backdrop{background:rgba(6,34,46,.6)}
 {
 const $=s=>document.querySelector(s);
 const fmt=v=>'$'+v.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt0=v=>'$'+Math.round(v).toLocaleString('es-MX');
 // Equipos (datos para el cliente; sin proveedor)
 const P={
  emx5:{n:'Consola mezcladora amplificada de 12 canales',b:'Yamaha',mo:'EMX5',id:244498,f:['8 entradas de micrófono XLR con alimentación phantom','Potencia 2 × 630 W a 4 Ω · 460 W a 8 Ω','24 efectos SPX y supresor de retroalimentación','Salidas SpeakON, STEREO OUT, REC OUT y 2 AUX','465 × 325 × 308 mm · 9.5 kg']},
@@ -332,51 +420,56 @@ const P={
  cnl:{n:'Canaleta de PVC sobrepuesta con tapa',mo:'20 × 17 mm, color negro',um:'m',f:['Aloja el cable de bocinas desde el gabinete','Instalación sobrepuesta en muro']},
  cfg:{n:'Configuración, ecualización, pruebas y puesta en marcha',svc:true,um:'serv'}
 };
-// Precios unitarios de la cotización AUD-MTY-N9-001 (producto, mano de obra), sin IVA
+// Precios unitarios de la cotización AUD-MTY-N9-001 (equipo, mano de obra), sin IVA
 const U={emx5:[21941.321333333337,4845.936],sf2240:[15098.988833333333,3334.746],vs6:[4545.105583333334,1003.827],sf685:[388.8908333333334,85.89],mh:[10534.48625,2326.635],xlr:[399.37716666666665,88.206],gab:[6180.335166666666,1364.982],ups:[14512.555583333333,3205.227],ch1:[563.9664166666666,124.557],kit:[276.73325,61.119],pdu:[1138.7451666666666,251.502],cab:[34.676998903508775,7.658723684210527],cnl:[101.875,22.5],cfg:[0,2200]};
 const ENT={emx5:'3-5 días hábiles',vs6:'3-5 días hábiles',kit:'3-5 días hábiles',pdu:'5-7 días hábiles',cnl:'5-7 días hábiles',cfg:'Según programa'};
 const ent=k=>ENT[k]||'1-3 días hábiles';
 const VIAT=100000;
-const rack=[['gab',1],['ups',1],['ch1',1],['kit',1],['pdu',1]];
-const mic=[['mh',1],['xlr',2]];
-const G=(ctl,spk,canal)=>[['Equipo de control y amplificación',ctl],['Bocinas y control de volumen',spk],['Micrófonos inalámbricos',mic],['Gabinete, energía y respaldo',rack],['Canalización y cableado',canal],['Servicios',[['cfg',1]]]];
-const SP={vs6:{sens:90,cov:90}};
+// Rubros para el análisis del presupuesto
+const RB=[['spk','Bocinas y control de volumen'],['amp','Consolas y amplificadores'],['mic','Micrófonos inalámbricos'],['rack','Gabinete, energía y respaldo'],['cab','Cableado de bocinas'],['cnl','Canalización'],['mo','Mano de obra de instalación'],['cfg','Configuración y pruebas'],['via','Viáticos y traslado']];
+const RBK={vs6:'spk',sf685:'spk',emx5:'amp',sf2240:'amp',mh:'mic',xlr:'mic',gab:'rack',ups:'rack',ch1:'rack',kit:'rack',pdu:'rack',cab:'cab',cnl:'cnl',cfg:'cfg'};
+// Opciones de cantidad de bocinas por área (gimnasio: PB, PA, canchas)
+const OPT=[
+ {id:'bas',n:'Básico',d:'Lo mínimo indispensable para sonido ambiental.',c:{pon:[4],ori:[4],av:[4],gym:[4,4,2]}},
+ {id:'med',n:'Medio',d:'Lo acordado en la revisión: 4 por auditorio, 4 en audiovisual y 6 por nivel de gimnasio.',c:{pon:[4],ori:[4],av:[4],gym:[6,6,4]}},
+ {id:'rec',n:'Recomendado',d:'Propuesta actual, igual a la cotización AUD-MTY-N9-001.',c:{pon:[8],ori:[8],av:[6],gym:[8,8,4]}},
+ {id:'plus',n:'Plus',d:'Más bocinas a menor volumen para la máxima uniformidad.',c:{pon:[10],ori:[12],av:[8],gym:[10,10,6]}}];
+const REC=OPT[2];
 const N9=[1449,2493.992,1514,2541.008];
 const A=[
- {id:'pon',n:'Auditorio Poniente',lv:'Nivel 9',img:'planos/poniente.png',ib:[1455.4,2502.799,1471.1,2513.901],r:[1456.43,2503.83,1470.14,2512.875],w:'ns',lh:1.2,rk:{side:'w',f:.14,out:.45},s:{n:8,t:12.5,h:2.6},
-  d:['8 bocinas Yamaha VS6 en los muros largos','Consola amplificada Yamaha EMX5 con 2 micrófonos inalámbricos de mano','Gabinete junto a la esquina norponiente, con no break y multicontacto'],
-  g:G([['emx5',1]],[['vs6',8]],[['cab',330],['cnl',36,[95.08333333333333,21]]])},
- {id:'ori',n:'Auditorios Oriente 1 y 2',lv:'Nivel 9',img:'planos/oriente.png',ib:[1489.4,2502.8,1506.3,2513.7],r:[1490.40,2503.78,1505.32,2512.70],sx:1497.85,w:'ns',lh:1.2,rk:{side:'e',f:.1,out:.35},s:{n:8,t:12.5,h:2.6,split:true},
-  d:['8 bocinas Yamaha VS6, 4 en cada sala','Consola amplificada Yamaha EMX5 con 2 micrófonos inalámbricos de mano','Gabinete junto a la esquina nororiente; canaleta por los muros norte, oriente y sur'],
-  g:G([['emx5',1]],[['vs6',8]],[['cab',228],['cnl',37]])},
- {id:'av',n:'Audiovisual',lv:'Nivel 9',img:'planos/audiovisual.png',ib:[1489.4,2511.899,1506.3,2521.001],r:[1490.40,2512.9,1505.35,2520.0],w:'ns',lh:1.2,rk:{side:'n',f:.047,out:.45},s:{n:6,t:12.5,h:2.6},
-  d:['6 bocinas Yamaha VS6 en línea de 100 V, en 2 zonas','Amplificador EPCOM SF-2240UC con Bluetooth y USB, y 2 micrófonos inalámbricos de mano','2 controles de volumen de pared'],
-  g:G([['sf2240',1]],[['vs6',6],['sf685',2]],[['cab',330],['cnl',34]])},
- {id:'gym',n:'Gimnasio y canchas',lv:'Niveles 7 y 8',img:'planos/gym.png',ib:[1478.7,2501.2,1506.45,2520.99],r:[1479.7,2502.0,1505.45,2519.99],lh:1.5,
-  views:[{lv:'Nivel 7',img:'planos/gym7.png'},{lv:'Nivel 8',img:'planos/gym.png'}],
+ {id:'pon',n:'Auditorio Poniente',lv:'Nivel 9',img:'planos/poniente.png',ib:[1455.4,2502.799,1471.1,2513.901],r:[1456.43,2503.83,1470.14,2512.875],w:'ns',lh:1.2,h:2.6,rk:{side:'w',f:.14,out:.45},base:{cab:330,cnl:36,cnlU:[95.08333333333333,21]},
+  gab:'Gabinete junto a la esquina norponiente, con no break y multicontacto'},
+ {id:'ori',n:'Auditorios Oriente 1 y 2',lv:'Nivel 9',img:'planos/oriente.png',ib:[1489.4,2502.8,1506.3,2513.7],r:[1490.40,2503.78,1505.32,2512.70],sx:1497.85,split:true,w:'ns',lh:1.2,h:2.6,rk:{side:'e',f:.1,out:.35},base:{cab:228,cnl:37},
+  gab:'Un solo equipo de control con un canal por sala: la sala que no se usa se silencia'},
+ {id:'av',n:'Audiovisual',lv:'Nivel 9',img:'planos/audiovisual.png',ib:[1489.4,2511.899,1506.3,2521.001],r:[1490.40,2512.9,1505.35,2520.0],w:'ns',lh:1.2,h:2.6,rk:{side:'n',f:.047,out:.45},vol:1,fix:'sf2240',base:{cab:330,cnl:34},
+  gab:'Gabinete junto a la esquina norponiente; volumen ajustable desde la pared'},
+ {id:'gym',n:'Gimnasio y canchas',lv:'Niveles 7 y 8',img:'planos/gym.png',ib:[1478.7,2501.2,1506.45,2520.99],r:[1479.7,2502.0,1505.45,2519.99],lh:1.5,vol:1,base:{cab:640,cnl:150},
+  views:[{lv:'Nivel 7',t:'gimnasio PB y canchas',img:'planos/gym7.png'},{lv:'Nivel 8',t:'gimnasio PA',img:'planos/gym.png'}],
   subs:[
-   {n:'Gimnasio PB',vw:0,rk:{side:'n',f:.25},r:[1478.9,2503.5,1499.5,2516.1],w:'ns',lh:1.5,zs:[0,0],s:{n:8,t:12.5,h:3.5}},
-   {n:'Gimnasio PA',vw:1,rk:{side:'n',f:.22,up:1,lab:'Sube del gabinete (nivel 7)'},r:[1479.7,2502.0,1499.5,2519.9],w:'ns',lh:1.5,zs:[1,1],s:{n:8,t:12.5,h:4}},
-   {n:'Canchas',vw:1,vws:[0,1],rk:{side:'w',f:.28,from:0,lab:'Llega del gabinete del gimnasio PB'},r:[1499.88,2504.06,1505.45,2519.99],w:'ew',lh:1.5,can:true,zs:[2,3],s:{n:4,t:12.5,h:5.5}}],
-  d:['20 bocinas Yamaha VS6: 8 en gimnasio planta baja, 8 en planta alta y 4 en canchas','Consola amplificada Yamaha EMX5 con 2 micrófonos inalámbricos de mano','4 controles de volumen de pared','Un solo gabinete en el gimnasio planta baja; el cable sube a planta alta y a canchas'],
-  g:G([['emx5',1]],[['vs6',8,null,'Gimnasio planta baja'],['vs6',8,null,'Gimnasio planta alta'],['vs6',4,null,'Canchas'],['sf685',4]],[['cab',640],['cnl',150]])}
+   {n:'Gimnasio planta baja',vw:0,h:3.5,rk:{side:'n',f:.25},r:[1478.9,2503.5,1499.5,2516.1],w:'ns',lh:1.5,zs:[0,0]},
+   {n:'Gimnasio planta alta',vw:1,h:4,rk:{side:'n',f:.22,up:1,lab:'Sube del gabinete (nivel 7)'},r:[1479.7,2502.0,1499.5,2519.9],w:'ns',lh:1.5,zs:[1,1]},
+   {n:'Canchas',vw:0,h:5.5,rk:{side:'w',f:.28,from:0,lab:'Viene del gabinete del gimnasio PB'},r:[1499.88,2504.06,1505.45,2519.99],w:'ew',lh:1.5,can:true,zs:[2,3]}],
+  gab:'Un solo gabinete en el gimnasio planta baja; el cable sube a planta alta y a canchas'}
 ];
 const K={hol:1.5,rk:3,baj:.6,fac:10,ent:4.5};
-const lines=a=>a.g.flatMap(([t,it])=>it.map(([k,q,u,nt])=>{const [p,m]=u||U[k];return {k,q,p,m,nt,t,imp:q*(p+m)}}));
-const tot=a=>lines(a).reduce((s,x)=>s+x.imp,0);
+let S={o:'rec',ctl:'yam',n8:'cnl'},cur=A[0].id,vw=0;
+try{const j=JSON.parse(localStorage.getItem('propAudio.v1')||'null');if(j&&OPT.some(o=>o.id===j.o))S=Object.assign(S,j)}catch(e){}
+try{const h=location.hash.slice(1);if(A.some(a=>a.id===h))cur=h}catch(e){}
+const save=()=>{try{localStorage.setItem('propAudio.v1',JSON.stringify(S))}catch(e){}};
+const opt=()=>OPT.find(o=>o.id===S.o);
 const dims=a=>({W:a.r[2]-a.r[0],D:a.r[3]-a.r[1]});
 const m2=a=>a.subs?a.subs.reduce((t,b)=>t+(b.r[2]-b.r[0])*(b.r[3]-b.r[1]),0):dims(a).W*dims(a).D;
 const VIS=(b,vw)=>(b.vws||[b.vw||0]).includes(vw);
-let cur=A[0].id,vw=0;
-try{const h=location.hash.slice(1);if(A.some(a=>a.id===h))cur=h}catch(e){}
+const cfOf=(a,o)=>a.subs?a.subs.map((b,i)=>({n:o.c.gym[i],t:12.5,h:b.h})):[{n:o.c[a.id][0],t:12.5,h:a.h}];
 
 // ----- bocinas en el plano -----
-function layout(a){
- if(a.subs)return a.subs.flatMap((b,i)=>layout1(b,b.s).map(p=>Object.assign(p,{u:p.u+b.r[0]-a.r[0],v:p.v+a.r[3]-b.r[3],z:b.zs[p.z],si:i})));
- return layout1(a,a.s);
+function layout(a,cf){
+ if(a.subs)return a.subs.flatMap((b,i)=>layout1(b,cf[i]).map(p=>Object.assign(p,{u:p.u+b.r[0]-a.r[0],v:p.v+a.r[3]-b.r[3],z:b.zs[p.z],si:i})));
+ return layout1(a,cf[0]);
 }
 function layout1(a,s){
  const {W,D}=dims(a),n=s.n,out=[],t=a.can?35:15;
+ if(!n)return out;
  const tilt=t*Math.PI/180,ct=Math.cos(tilt),stt=Math.sin(tilt),inset=.15;
  const wall=(u,v,nx,ny,z)=>out.push({u,v,h:s.h,a:[nx*ct,ny*ct,-stt],z,t:s.t,si:0});
  if(a.w==='ns'){
@@ -391,17 +484,17 @@ function layout1(a,s){
 }
 function spl(a,L,vw){
  const {W,D}=dims(a),res=a.subs?.25:.2,cw=Math.ceil(W/res),chh=Math.ceil(D/res),g=new Float32Array(cw*chh);
- const us=a.sx?a.sx-a.r[0]:0,lvl=-10,sp=SP.vs6,half=sp.cov/2;
+ const us=a.sx?a.sx-a.r[0]:0,lvl=-10,sens=90,half=45;
  const box=a.subs?a.subs.map(b=>VIS(b,vw)?[b.r[0]-a.r[0],a.r[3]-b.r[3],b.r[2]-a.r[0],a.r[3]-b.r[1],b.lh]:[1e9,1e9,-1e9,-1e9,0]):null;
  for(let j=0;j<chh;j++)for(let i=0;i<cw;i++){
   const x=(i+.5)*res,y=(j+.5)*res;let e=0,si=0,lh=a.lh;
   if(box){si=box.findIndex(b=>x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]);if(si<0){g[j*cw+i]=NaN;continue}lh=box[si][4]}
   for(const p of L){
    if(box&&p.si!==si)continue;
-   if(a.sx&&a.s.split&&((x<us)!==(p.u<us)))continue;
+   if(a.split&&((x<us)!==(p.u<us)))continue;
    const dx=x-p.u,dy=y-p.v,dz=lh-p.h,d=Math.max(.5,Math.hypot(dx,dy,dz));
    const c=(dx*p.a[0]+dy*p.a[1]+dz*p.a[2])/d,th=Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI,att=Math.max(-24,-6*((th/half)**2));
-   e+=10**((sp.sens+10*Math.log10(p.t)+lvl-20*Math.log10(d)+att)/10);
+   e+=10**((sens+10*Math.log10(p.t)+lvl-20*Math.log10(d)+att)/10);
   }
   g[j*cw+i]=10*Math.log10(e||1e-9);
  }
@@ -409,71 +502,66 @@ function spl(a,L,vw){
 }
 const RAMP=[[27,59,143],[30,155,176],[97,211,107],[246,212,58],[255,122,46],[255,59,79]];
 function col(db){let t=(db-60)/35;t=Math.max(0,Math.min(.9999,t))*(RAMP.length-1);const i=Math.floor(t),f=t-i,a=RAMP[i],b=RAMP[i+1];return a.map((v,k)=>Math.round(v+(b[k]-v)*f))}
-// ----- canaleta: tramo perimetral desde el gabinete -----
+// ----- canaleta y cable: tramo perimetral desde el gabinete y cable en cadena por zona -----
 function per(W,D,u,v){const m=Math.min(v,D-v,u,W-u);return m===v?u:m===W-u?W+v:m===D-v?W+D+(W-u):2*W+D+(D-v)}
 function sxy(W,D,t,ins){const P=2*(W+D);t=((t%P)+P)%P;if(t<=W)return[t,ins];if(t<=W+D)return[W-ins,t-W];if(t<=2*W+D)return[W-(t-W-D),D-ins];return[ins,D-(t-2*W-D)]}
-function route(a){
- const subs=a.subs?a.subs.map((b,i)=>[b,i]):[[a,0]],draw=[],VA={};
+const RC={};
+function route(a,cf){
+ const key=a.id+':'+cf.map(x=>x.n).join(',');if(RC[key])return RC[key];
+ const subs=a.subs?a.subs.map((b,i)=>[b,cf[i],i]):[[a,cf[0],0]];
+ const out={canM:0,sub:[],need:0,draw:[]},VA={},FEED={};
  const sOf=(W,D,rk)=>rk.side==='n'?rk.f*W:rk.side==='e'?W+rk.f*D:rk.side==='s'?W+D+(1-rk.f)*W:2*W+D+(1-rk.f)*D;
- if(a.subs)a.subs.forEach((b,j)=>{const rk=b.rk;if(rk.from==null)return;const W=b.r[2]-b.r[0],D=b.r[3]-b.r[1],[u,v]=sxy(W,D,sOf(W,D,rk),0),fb=a.subs[rk.from];(VA[rk.from]=VA[rk.from]||[]).push({u:b.r[0]+u-fb.r[0],v:fb.r[3]-(b.r[3]-v)})});
- for(const [b,si] of subs){
-  const W=b.r[2]-b.r[0],D=b.r[3]-b.r[1],P=2*(W+D),rk=b.rk,L=layout1(b,b.s),s0=sOf(W,D,rk);
-  const at=L.map(p=>({t:per(W,D,p.u,p.v)}));
-  for(const v of VA[si]||[]){const vu=Math.min(Math.max(v.u,0),W),vv=Math.min(Math.max(v.v,0),D);at.push({t:per(W,D,vu,vv),vx:[v.u,v.v]})}
+ if(a.subs)a.subs.forEach((b,j)=>{const rk=b.rk;if(rk.from==null||!cf[j].n)return;const W=b.r[2]-b.r[0],D=b.r[3]-b.r[1],[u,v]=sxy(W,D,sOf(W,D,rk),0),fb=a.subs[rk.from];(VA[rk.from]=VA[rk.from]||[]).push({j,u:b.r[0]+u-fb.r[0],v:fb.r[3]-(b.r[3]-v)})});
+ for(const [b,x,si] of subs){
+  out.sub[si]=0;
+  const W=b.r[2]-b.r[0],D=b.r[3]-b.r[1],P=2*(W+D),rk=b.rk,L=layout1(b,x);if(!L.length)continue;
+  const s0=sOf(W,D,rk),hc=x.h+.3,FD=rk.from!=null?(FEED[si]||{d:16,hc:3.5}):null;
+  const vert=FD?Math.max(0,hc-FD.hc):Math.max(0,hc-1.8)+(rk.up?K.ent:0),rise=FD?Math.max(0,FD.hc-1.8)+vert:vert,feed=FD?FD.d:(rk.out||0);
+  const at=L.map(p=>({t:per(W,D,p.u,p.v),dep:0,z:a.subs?b.zs[p.z]:p.z}));
+  for(const v of VA[si]||[]){const vu=Math.min(Math.max(v.u,0),W),vv=Math.min(Math.max(v.v,0),D),t=per(W,D,vu,vv),[pu,pv]=sxy(W,D,t,0);at.push({virt:v.j,t,dep:Math.hypot(v.u-pu,v.v-pv),vx:[v.u,v.v]})}
   const ts=[s0,...at.map(q=>q.t)].sort((p,q)=>p-q);let g=-1,gi=0;
   for(let i=0;i<ts.length;i++){const gap=((ts[(i+1)%ts.length]-ts[i])+P)%P||(ts.length===1?P:0);if(gap>g){g=gap;gi=i}}
-  const st0=ts[(gi+1)%ts.length],arc=ts.length>1?P-g:0,tt=t=>((t-st0)+P)%P,ins=.12,pts=[];
-  const cs=[0,W,W+D,2*W+D,P].map(tt).filter(x=>x>.01&&x<arc-.01).sort((p,q)=>p-q);
+  const st0=ts[(gi+1)%ts.length],arc=ts.length>1?P-g:0,tt=t=>((t-st0)+P)%P,t0=tt(s0);
+  for(const q of at){q.sd=tt(q.t)-t0;if(q.virt!=null)FEED[q.virt]={d:Math.abs(q.sd)+q.dep,hc}}
+  const stub=at.filter(q=>q.virt!=null).reduce((t,q)=>t+q.dep,0);
+  const c=arc+vert+stub+(FD?0:feed);out.canM+=c;out.sub[si]=c;
+  const ins=.12,pts=[],cs=[0,W,W+D,2*W+D,P].map(tt).filter(x=>x>.01&&x<arc-.01).sort((p,q)=>p-q);
   for(const x of [0,...cs,arc])pts.push(sxy(W,D,st0+x,ins));
-  const brs=at.filter(q=>q.vx).map(q=>[sxy(W,D,q.t,ins),q.vx]);
+  const brs=at.filter(q=>q.virt!=null).map(q=>[sxy(W,D,q.t,ins),q.vx]);
   const nv={n:[0,-1],s:[0,1],e:[1,0],w:[-1,0]}[rk.side],wp=sxy(W,D,s0,ins),ro=rk.out?rk.out+ins:0;
-  draw.push({b,du:b.r[0]-a.ib[0],dv:a.ib[3]-b.r[3],pts,brs,wp,rack:[wp[0]+nv[0]*ro,wp[1]+nv[1]*ro],lab:rk.lab||'Gabinete',ext:!!(rk.up||rk.from!=null)});
+  out.draw.push({b,si,du:b.r[0]-a.ib[0],dv:a.ib[3]-b.r[3],pts,brs,wp,rack:[wp[0]+nv[0]*ro,wp[1]+nv[1]*ro],lab:rk.lab||'Gabinete',ext:!!(rk.up||rk.from!=null)});
+  const dist=(p,q)=>((Math.sign(p.sd)===Math.sign(q.sd)||!p.sd||!q.sd)?Math.abs(p.sd-q.sd):Math.abs(p.sd)+Math.abs(q.sd))+p.dep+q.dep;
+  const real=at.filter(q=>q.virt==null);
+  for(const z of [...new Set(real.map(q=>q.z))]){
+   const zq=real.filter(q=>q.z===z),ord=[...zq.filter(q=>q.sd<0).sort((p,q)=>(-p.sd)-(-q.sd)),...zq.filter(q=>q.sd>=0).sort((p,q)=>p.sd-q.sd)];
+   let prev=null;
+   for(const q of ord){const d=prev?dist(prev,q):rise+feed+Math.abs(q.sd)+q.dep;out.need+=(d+2*K.baj+K.hol+(prev?0:K.rk))*(1+K.fac/100);prev=q}
+  }
  }
- return draw;
+ return RC[key]=out;
 }
+
+// ----- partidas por área según opción -----
+function build(a,o){
+ const cf=cfOf(a,o),L=layout(a,cf),R=route(a,cf),R0=route(a,cfOf(a,REC));
+ const ctl=a.fix||(S.ctl==='yam'?'emx5':'sf2240');
+ const zw={};for(const p of L)zw[p.z]=(zw[p.z]||0)+p.t;
+ const vol=a.vol?Object.values(zw).reduce((t,w)=>t+Math.max(1,Math.ceil(w/100-1e-9)),0):0;
+ const spk=a.subs?a.subs.map((b,i)=>['vs6',cf[i].n,null,b.n]):[['vs6',cf[0].n,null,a.sx?`${cf[0].n/2} por sala`:'']];
+ let can=R.canM;const neg=a.subs&&S.n8==='neg';if(neg)can-=R.sub[1];
+ const cab=Math.round(a.base.cab*R.need/R0.need),cnl=Math.round(a.base.cnl*can/R0.canM);
+ const g=[['Equipo de control y amplificación',[[ctl,1]]],['Bocinas y control de volumen',[...spk,['sf685',vol]]],['Micrófonos inalámbricos',[['mh',1],['xlr',2]]],['Gabinete, energía y respaldo',[['gab',1],['ups',1],['ch1',1],['kit',1],['pdu',1]]],
+  ['Canalización y cableado',[['cab',cab,null,neg?'en nivel 8, cable negro sin canalización':''],['cnl',cnl,a.base.cnlU,neg?'solo nivel 7 y canchas':'']]],['Servicios',[['cfg',1]]]];
+ return g.map(([t,it])=>[t,it.filter(x=>x[1]>0)]).filter(x=>x[1].length);
+}
+const lines=(a,o)=>build(a,o).flatMap(([t,it])=>it.map(([k,q,u,nt])=>{const [p,m]=u||U[k];return {k,q,p,m,nt,t,imp:q*(p+m)}}));
+const tot=(a,o)=>lines(a,o).reduce((s,x)=>s+x.imp,0);
+const spkN=o=>A.reduce((t,a)=>t+cfOf(a,o).reduce((s,x)=>s+x.n,0),0);
+function brk(o){const r={};for(const [k] of RB)r[k]=0;
+ for(const a of A)for(const x of lines(a,o)){if(x.k==='cfg'){r.cfg+=x.q*(x.p+x.m);continue}r[RBK[x.k]]+=x.q*x.p;r.mo+=x.q*x.m}
+ r.via=VIAT;r.sub=Object.values(r).reduce((s,v)=>s+v,0);return r}
 
 // ----- vista -----
-function render(){
- const a=A.find(x=>x.id===cur);
- document.querySelectorAll('#tabs .tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===cur));
- if(!a.subs)vw=0;
- const {W,D}=dims(a),L=layout(a);
- $('#aname').textContent=a.subs?`${a.n} · ${a.views[vw].lv}`:a.n;
- $('#ainfo').textContent=`${a.lv} · ≈ ${Math.round(m2(a))} m²`;
- $('#views').style.display=a.subs?'flex':'none';
- $('#views').innerHTML=a.subs?a.views.map((v,i)=>`<button data-v="${i}" aria-pressed="${i===vw}">${v.lv}${i===0?' · gimnasio PB y canchas':' · gimnasio PA y canchas'}</button>`).join(''):'';
- const img=$('#pimg'),src=a.subs?a.views[vw].img:a.img;if(img.getAttribute('src')!==src)img.src=src;img.alt='Plano de '+a.n;
- const IW=a.ib[2]-a.ib[0],IH=a.ib[3]-a.ib[1],ox=a.r[0]-a.ib[0],oy=a.ib[3]-a.r[3];
- const cv=$('#heat');Object.assign(cv.style,{left:ox/IW*100+'%',top:oy/IH*100+'%',width:W/IW*100+'%',height:D/IH*100+'%'});
- const R=spl(a,L,vw);cv.width=R.cw;cv.height=R.chh;
- const cx=cv.getContext('2d'),id=cx.createImageData(R.cw,R.chh);
- for(let k=0;k<R.g.length;k++){if(Number.isNaN(R.g[k]))continue;const c=col(R.g[k]);id.data.set([c[0],c[1],c[2],255],k*4)}
- cx.putImageData(id,0,0);
- const svg=$('#ov');svg.setAttribute('viewBox',`0 0 ${IW} ${IH}`);svg.setAttribute('preserveAspectRatio','none');
- let o=a.subs?a.subs.filter(b=>VIS(b,vw)).map(b=>`<rect x="${b.r[0]-a.ib[0]}" y="${a.ib[3]-b.r[3]}" width="${b.r[2]-b.r[0]}" height="${b.r[3]-b.r[1]}" fill="none" stroke="#fff" stroke-width=".08" stroke-dasharray=".35 .2"/>`).join(''):`<rect x="${ox}" y="${oy}" width="${W}" height="${D}" fill="none" stroke="#fff" stroke-width=".06" stroke-dasharray=".25 .15"/>`;
- if(a.sx)o+=`<line x1="${a.sx-a.ib[0]}" x2="${a.sx-a.ib[0]}" y1="${oy}" y2="${oy+D}" stroke="#ffb547" stroke-width=".08" stroke-dasharray=".3 .2"/>`;
- for(const d of route(a)){if(!VIS(d.b,vw))continue;
-  const Q=pt=>`${(d.du+pt[0]).toFixed(2)},${(d.dv+pt[1]).toFixed(2)}`;
-  o+=`<polyline points="${d.pts.map(Q).join(' ')}" fill="none" stroke="#ffb547" stroke-width=".16" stroke-linejoin="round" opacity=".95"/>`;
-  for(const [p0,p1] of d.brs)o+=`<line x1="${d.du+p0[0]}" y1="${d.dv+p0[1]}" x2="${d.du+p1[0]}" y2="${d.dv+p1[1]}" stroke="#ffb547" stroke-width=".1" stroke-dasharray=".3 .15"/>`;
-  const [rx,ry]=[d.du+d.rack[0],d.dv+d.rack[1]];
-  if(d.wp[0]!==d.rack[0]||d.wp[1]!==d.rack[1])o+=`<line x1="${d.du+d.wp[0]}" y1="${d.dv+d.wp[1]}" x2="${rx}" y2="${ry}" stroke="#ffb547" stroke-width=".16"/>`;
-  o+=d.ext?`<circle cx="${rx}" cy="${ry}" r=".32" fill="#ffb547" stroke="#06222e" stroke-width=".06"/>`:`<rect x="${rx-.4}" y="${ry-.3}" width=".8" height=".6" rx=".08" fill="#ffb547" stroke="#06222e" stroke-width=".06"/>`;
-  const rt=rx>IW*.6;o+=`<text x="${rt?rx-.6:rx+.6}" y="${ry+(ry>(oy+D/2)?-.45:.75)}" font-size=".42" text-anchor="${rt?'end':'start'}" fill="#ffb547" font-family="Inter" font-weight="700" stroke="#20213a" stroke-width=".1" paint-order="stroke">${d.lab}</text>`}
- L.forEach((p,i)=>{if(a.subs&&!VIS(a.subs[p.si],vw))return;const X=ox+p.u,Y=oy+p.v,ang=Math.atan2(p.a[1],p.a[0])*180/Math.PI;
-  o+=wave(X,Y,ang,i);
-  o+=`<g class="bk" data-i="${i}" tabindex="0" role="button" aria-label="Bocina ${i+1}"><g transform="translate(${X} ${Y}) rotate(${ang})"><path d="M0 0 L1.1 -0.75 A1.35 1.35 0 0 1 1.1 0.75 Z" fill="#5ec8f5" opacity=".18"/><rect x="-.18" y="-.32" width=".36" height=".64" rx=".06" fill="#fff" stroke="#06222e" stroke-width=".05"/></g><text x="${X}" y="${Y+(p.a[1]<0?-.5:p.a[1]>0?.85:.2)}" font-size=".38" text-anchor="middle" fill="#fff" font-family="Inter" font-weight="600">${i+1}</text></g>`});
- svg.innerHTML=o;
- const m=.6,vals=[];for(let j=0;j<R.chh;j++)for(let i=0;i<R.cw;i++){const x=(i+.5)*R.res,y=(j+.5)*R.res,v=R.g[j*R.cw+i];if(x>m&&y>m&&x<W-m&&y<D-m&&!Number.isNaN(v))vals.push(v)}
- vals.sort((p,q)=>p-q);const q=f=>vals[Math.floor(f*(vals.length-1))];
- const avg=10*Math.log10(vals.reduce((t,v)=>t+10**(v/10),0)/vals.length);
- $('#kpis').innerHTML=`<div><b>${L.length}</b><span>bocinas Yamaha VS6</span></div><div><b>${(m2(a)/L.length).toFixed(0)} m²</b><span>por bocina</span></div><div><b>${avg.toFixed(0)} dB</b><span>nivel promedio${a.subs?' (este nivel)':''}</span></div><div><b>±${((q(.95)-q(.05))/2).toFixed(1)} dB</b><span>uniformidad</span></div>`;
- $('#atot').textContent=fmt(tot(a));
- $('#adesc').innerHTML=a.d.map(t=>`<li>${t}</li>`).join('');
- const seen={};
- $('#eqs').innerHTML=lines(a).filter(x=>{if(seen[x.k]){seen[x.k].q+=x.q;return false}seen[x.k]=x;return true}).map(x=>Object.assign({},x,{q:seen[x.k].q})).map(x=>{const p=P[x.k];return `<button class="eq" data-k="${x.k}">${p.id?`<img src="img/${p.id}.png" alt="">`:`<span class="ph">${p.svc?'Servicio':'Canalización'}</span>`}<span class="q">${x.q} ${p.um||'pza'}</span><b>${p.mo&&!p.svc&&x.k!=='cnl'?p.mo:p.n}</b></button>`}).join('');
-}
-
 const still=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
 function wave(X,Y,ang,i){
  const d='M0.42 -0.42 A0.594 0.594 0 0 1 0.42 0.42',T=2.4;let g=`<g class="wv" transform="translate(${X} ${Y}) rotate(${ang})">`;
@@ -482,28 +570,96 @@ function wave(X,Y,ang,i){
   :`<path d="${d}" fill="none" stroke="#bfeaff" stroke-width="2" vector-effect="non-scaling-stroke"><animateTransform attributeName="transform" type="scale" values="0.7;5.2" dur="${T}s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.95;0" dur="${T}s" begin="${b}s" repeatCount="indefinite"/></path>`}
  return g+'</g>';
 }
+function area(){
+ const a=A.find(x=>x.id===cur),o=opt(),cf=cfOf(a,o);
+ document.querySelectorAll('#tabs .tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===cur));
+ if(!a.subs)vw=0;
+ const {W,D}=dims(a),L=layout(a,cf),R=route(a,cf);
+ $('#aname').textContent=a.subs?`${a.n} · ${a.views[vw].lv}`:a.n;
+ $('#ainfo').textContent=`${a.lv} · ≈ ${Math.round(m2(a))} m² · opción ${o.n}`;
+ $('#views').style.display=a.subs?'flex':'none';
+ $('#views').innerHTML=a.subs?'<span class="vl">Cambiar de nivel:</span>'+a.views.map((v,i)=>`<button data-v="${i}" aria-pressed="${i===vw}">${v.lv} · ${v.t}</button>`).join(''):'';
+ const img=$('#pimg'),src=a.subs?a.views[vw].img:a.img;if(img.getAttribute('src')!==src)img.src=src;img.alt='Plano de '+a.n;
+ const IW=a.ib[2]-a.ib[0],IH=a.ib[3]-a.ib[1],ox=a.r[0]-a.ib[0],oy=a.ib[3]-a.r[3];
+ const cv=$('#heat');Object.assign(cv.style,{left:ox/IW*100+'%',top:oy/IH*100+'%',width:W/IW*100+'%',height:D/IH*100+'%'});
+ const G=spl(a,L,vw);cv.width=G.cw;cv.height=G.chh;
+ const cx=cv.getContext('2d'),id=cx.createImageData(G.cw,G.chh);
+ for(let k=0;k<G.g.length;k++){if(Number.isNaN(G.g[k]))continue;const c=col(G.g[k]);id.data.set([c[0],c[1],c[2],255],k*4)}
+ cx.putImageData(id,0,0);
+ const svg=$('#ov');svg.setAttribute('viewBox',`0 0 ${IW} ${IH}`);svg.setAttribute('preserveAspectRatio','none');
+ let o2=a.subs?a.subs.filter(b=>VIS(b,vw)).map(b=>`<rect x="${b.r[0]-a.ib[0]}" y="${a.ib[3]-b.r[3]}" width="${b.r[2]-b.r[0]}" height="${b.r[3]-b.r[1]}" fill="none" stroke="#fff" stroke-width=".08" stroke-dasharray=".35 .2"/>`).join(''):`<rect x="${ox}" y="${oy}" width="${W}" height="${D}" fill="none" stroke="#fff" stroke-width=".06" stroke-dasharray=".25 .15"/>`;
+ if(a.sx)o2+=`<line x1="${a.sx-a.ib[0]}" x2="${a.sx-a.ib[0]}" y1="${oy}" y2="${oy+D}" stroke="#ffb547" stroke-width=".08" stroke-dasharray=".3 .2"/>`;
+ for(const d of R.draw){if(!VIS(d.b,vw))continue;
+  const neg=a.subs&&S.n8==='neg'&&d.si===1,stc=neg?'#e8ecf2':'#ffb547',da=neg?' stroke-dasharray=".5 .3"':'';
+  const Q=pt=>`${(d.du+pt[0]).toFixed(2)},${(d.dv+pt[1]).toFixed(2)}`;
+  o2+=`<polyline points="${d.pts.map(Q).join(' ')}" fill="none" stroke="${stc}" stroke-width=".16" stroke-linejoin="round" opacity=".95"${da}/>`;
+  for(const [p0,p1] of d.brs)o2+=`<line x1="${d.du+p0[0]}" y1="${d.dv+p0[1]}" x2="${d.du+p1[0]}" y2="${d.dv+p1[1]}" stroke="#ffb547" stroke-width=".1" stroke-dasharray=".3 .15"/>`;
+  const [rx,ry]=[d.du+d.rack[0],d.dv+d.rack[1]];
+  if(d.wp[0]!==d.rack[0]||d.wp[1]!==d.rack[1])o2+=`<line x1="${d.du+d.wp[0]}" y1="${d.dv+d.wp[1]}" x2="${rx}" y2="${ry}" stroke="#ffb547" stroke-width=".16"/>`;
+  o2+=d.ext?`<circle cx="${rx}" cy="${ry}" r=".32" fill="#ffb547" stroke="#06222e" stroke-width=".06"/>`:`<rect x="${rx-.4}" y="${ry-.3}" width=".8" height=".6" rx=".08" fill="#ffb547" stroke="#06222e" stroke-width=".06"/>`;
+  const rt=rx>IW*.6,lab=neg?'Cable negro por el alerón, sin canaleta':d.lab;o2+=`<text x="${rt?rx-.6:rx+.6}" y="${ry+(ry>(oy+D/2)?-.45:.75)}" font-size=".42" text-anchor="${rt?'end':'start'}" fill="${stc}" font-family="Inter" font-weight="700" stroke="#20213a" stroke-width=".1" paint-order="stroke">${lab}</text>`}
+ L.forEach((p,i)=>{if(a.subs&&!VIS(a.subs[p.si],vw))return;const X=ox+p.u,Y=oy+p.v,ang=Math.atan2(p.a[1],p.a[0])*180/Math.PI;
+  o2+=wave(X,Y,ang,i);
+  o2+=`<g class="bk" data-i="${i}" tabindex="0" role="button" aria-label="Bocina ${i+1}"><g transform="translate(${X} ${Y}) rotate(${ang})"><path d="M0 0 L1.1 -0.75 A1.35 1.35 0 0 1 1.1 0.75 Z" fill="#5ec8f5" opacity=".18"/><rect x="-.18" y="-.32" width=".36" height=".64" rx=".06" fill="#fff" stroke="#06222e" stroke-width=".05"/></g><text x="${X}" y="${Y+(p.a[1]<0?-.5:p.a[1]>0?.85:.2)}" font-size=".38" text-anchor="middle" fill="#fff" font-family="Inter" font-weight="600">${i+1}</text></g>`});
+ svg.innerHTML=o2;
+ const m=.6,vals=[];for(let j=0;j<G.chh;j++)for(let i=0;i<G.cw;i++){const x=(i+.5)*G.res,y=(j+.5)*G.res,v=G.g[j*G.cw+i];if(x>m&&y>m&&x<W-m&&y<D-m&&!Number.isNaN(v))vals.push(v)}
+ vals.sort((p,q)=>p-q);const q=f=>vals[Math.floor(f*(vals.length-1))];
+ const avg=10*Math.log10(vals.reduce((t,v)=>t+10**(v/10),0)/vals.length);
+ $('#kpis').innerHTML=`<div><b>${L.length}</b><span>bocinas Yamaha VS6</span></div><div><b>${(m2(a)/L.length).toFixed(0)} m²</b><span>por bocina</span></div><div><b>${avg.toFixed(0)} dB</b><span>nivel promedio${a.subs?' (este nivel)':''}</span></div><div><b>±${((q(.95)-q(.05))/2).toFixed(1)} dB</b><span>uniformidad</span></div>`;
+ $('#atot').textContent=fmt(tot(a,o));
+ const ls=lines(a,o),ctl=ls.find(x=>x.k==='emx5'||x.k==='sf2240'),vol=ls.find(x=>x.k==='sf685');
+ const d=[a.subs?`${L.length} bocinas Yamaha VS6: ${a.subs.map((b,i)=>`${cf[i].n} en ${b.n.toLowerCase()}`).join(', ')}`:`${L.length} bocinas Yamaha VS6${a.sx?`, ${L.length/2} en cada sala`:''}`,
+  `${ctl.k==='emx5'?'Consola amplificada Yamaha EMX5':'Amplificador EPCOM SF-2240UC con Bluetooth y USB'} y 2 micrófonos inalámbricos de mano`,vol?`${vol.q} controles de volumen de pared`:'',a.gab];
+ if(a.subs&&cf[2].n)d.push(`Canchas: ${cf[2].n} bocinas a media altura, sobre la losa entre el nivel 7 y el 8`);
+ if(a.subs&&S.n8==='neg')d.push('Nivel 8: cable negro sin canalización, por el alerón');
+ $('#adesc').innerHTML=d.filter(Boolean).map(t=>`<li>${t}</li>`).join('');
+ const seen={};
+ $('#eqs').innerHTML=ls.filter(x=>{if(seen[x.k]){seen[x.k].q+=x.q;return false}seen[x.k]=Object.assign({},x);return true}).map(x=>seen[x.k]).map(x=>{const p=P[x.k];return `<button class="eq" data-k="${x.k}">${p.id?`<img src="img/${p.id}.png" alt="">`:`<span class="ph">${p.svc?'Servicio':'Canalización'}</span>`}<span class="q">${x.q} ${p.um||'pza'}</span><b>${p.mo&&!p.svc&&x.k!=='cnl'?p.mo:p.n}</b></button>`}).join('');
+}
+
 function showEq(k,ctx){
- const p=P[k];
- const where=A.map(a=>{const q=lines(a).filter(x=>x.k===k).reduce((t,x)=>t+x.q,0);return q?`${a.n} (${q})`:null}).filter(Boolean).join(', ');
+ const p=P[k],o=opt();
+ const where=A.map(a=>{const q=lines(a,o).filter(x=>x.k===k).reduce((t,x)=>t+x.q,0);return q?`${a.n} (${q})`:null}).filter(Boolean).join(', ');
  const [pu,mo]=U[k];
  $('#eqt').textContent=p.b?`${p.b} ${p.mo}`:p.n;
  $('#eqb').innerHTML=`${ctx?`<p class="ctx">${ctx}</p>`:''}<div class="eqd">${p.id?`<img src="lg/${p.id}.jpg" alt="${p.n}">`:`<div class="ph">${p.svc?'Servicio':'Canalización'}</div>`}<div><p style="margin:0;font-weight:600">${p.n}</p>${p.f?`<ul>${p.f.map(f=>`<li>${f}</li>`).join('')}</ul>`:''}<dl class="kv">
  ${p.b?`<dt>Marca</dt><dd>${p.b}</dd>`:''}${p.svc?'':`<dt>Modelo</dt><dd>${p.mo}</dd>`}
  <dt>Precio unitario</dt><dd>${fmt(pu+mo)} ${p.um==='m'?'por metro':p.svc?'por área':'por pieza'} · suministro e instalación, sin IVA${k==='cnl'?' (Auditorio Poniente: $116.08)':''}</dd>
- <dt>Entrega</dt><dd>${ent(k)}</dd>${where?`<dt>Se instala en</dt><dd>${where}</dd>`:''}</dl></div></div>`;
+ <dt>Entrega</dt><dd>${ent(k)}</dd>${where?`<dt>Se instala en (opción ${o.n})</dt><dd>${where}</dd>`:'<dt>Opción '+o.n+'</dt><dd>No se usa en esta configuración</dd>'}</dl></div></div>`;
  $('#eqdlg').showModal();
 }
 
+function options(){
+ $('#opts').innerHTML=OPT.map(o=>{const b=brk(o);return `<div class="opw"><button class="op" data-o="${o.id}" aria-pressed="${o.id===S.o}"><span class="on">${o.n}${o.id==='rec'?' <i>cotizado</i>':o.id==='med'?' <i>revisión 15/12</i>':''}</span><span class="od">${o.d}</span><span class="oq">${spkN(o)} bocinas</span><b>${fmt0(b.sub*1.16)}</b><span class="note">con IVA · ${fmt0(b.sub)} sin IVA</span><span class="pre">*Versión preliminar</span></button><button class="qb" data-q="${o.id}">Ver cotización ${o.n}</button></div>`}).join('');
+ document.querySelectorAll('[data-ctl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ctl===S.ctl));
+ document.querySelectorAll('[data-n8]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n8===S.n8));
+}
+function budget(){
+ const B=OPT.map(brk),si=OPT.findIndex(o=>o.id===S.o),bs=B[si],mx=Math.max(...RB.map(([k])=>bs[k]));
+ const top=[...RB].sort((p,q)=>bs[q[0]]-bs[p[0]]).slice(0,3);
+ $('#bopt').innerHTML=OPT.map(o=>`<button class="sw" data-o="${o.id}" aria-pressed="${o.id===S.o}">${o.n} · ${spkN(o)} bocinas</button>`).join('');
+ const _bf=`En la opción ${OPT[si].n}, ${top.map(([k,n])=>`${n.toLowerCase()} (${Math.round(bs[k]/bs.sub*100)} %)`).join(', ')} concentran ${Math.round(top.reduce((t,[k])=>t+bs[k],0)/bs.sub*100)} % del presupuesto.`;
+ $('#bbars').innerHTML=[...RB].sort((p,q)=>bs[q[0]]-bs[p[0]]).map(([k,n])=>`<div><div class="l"><span>${n}</span><b>${fmt0(bs[k])} · ${(bs[k]/bs.sub*100).toFixed(1)} %</b></div><div class="t"><i style="width:${bs[k]/mx*100}%"></i></div></div>`).join('');
+ const cell=(v,i)=>`<td class="n${i===si?' sel':''}">${v}</td>`;
+ $('#btab').innerHTML=`<thead><tr><th>Rubro</th>${OPT.map((o,i)=>`<th class="n${i===si?' sel':''}">${o.n}</th>`).join('')}</tr></thead><tbody>
+ <tr class="qt"><td>Bocinas en el proyecto</td>${OPT.map((o,i)=>cell(spkN(o),i)).join('')}</tr>
+ ${RB.map(([k,n])=>`<tr><td>${n}</td>${B.map((b,i)=>cell(fmt0(b[k])+`<br><span class="note">${(b[k]/b.sub*100).toFixed(1)} %</span>`,i)).join('')}</tr>`).join('')}
+ <tr class="st"><td>Subtotal sin IVA</td>${B.map((b,i)=>cell(fmt(b.sub),i)).join('')}</tr>
+ <tr><td>IVA 16 %</td>${B.map((b,i)=>cell(fmt(b.sub*.16),i)).join('')}</tr>
+ <tr class="st"><td>Total con IVA</td>${B.map((b,i)=>cell(fmt(b.sub*1.16),i)).join('')}</tr>
+ <tr><td>Diferencia contra Recomendado</td>${B.map((b,i)=>{const d=(b.sub-B[2].sub)*1.16;return cell(i===2?'—':(d<0?'−':'+')+fmt0(Math.abs(d)),i)}).join('')}</tr></tbody>`;
+}
 function summary(){
- const ts=A.map(tot),sub=ts.reduce((s,v)=>s+v,0)+VIAT,mx=Math.max(...ts,VIAT);
- $('#tot').innerHTML=`<div><span>Inversión total con IVA</span><b>${fmt(sub*1.16)}</b></div><div><span>Subtotal sin IVA</span><b>${fmt(sub)}</b></div><div><span>Áreas · bocinas</span><b>4 · ${A.reduce((t,a)=>t+layout(a).length,0)}</b></div>`;
+ const o=opt(),ts=A.map(a=>tot(a,o)),sub=ts.reduce((s,v)=>s+v,0)+VIAT,mx=Math.max(...ts,VIAT);
+ $('#tot').innerHTML=`<div><span>Inversión total con IVA · opción ${o.n}</span><b>${fmt(sub*1.16)}</b></div><div><span>Subtotal sin IVA</span><b>${fmt(sub)}</b></div><div><span>Áreas · bocinas</span><b>4 · ${spkN(o)}</b></div>`;
+ $('#rtit').textContent=`Inversión por área · opción ${o.n}`;
  $('#bars').innerHTML=A.map((a,i)=>`<div><div class="l"><span>${a.n} · ${a.lv}</span><b>${fmt(ts[i])}</b></div><div class="t"><i style="width:${ts[i]/mx*100}%"></i></div></div>`).join('')+`<div><div class="l"><span>Viáticos y gastos de traslado</span><b>${fmt(VIAT)}</b></div><div class="t"><i class="v" style="width:${VIAT/mx*100}%"></i></div></div>`;
  $('#fin').innerHTML=`<div><span>Subtotal</span><b>${fmt(sub)}</b></div><div><span>IVA 16 %</span><b>${fmt(sub*.16)}</b></div><div><span>Total</span><b>${fmt(sub*1.16)}</b></div>`;
  $('#det').innerHTML=A.map((a,ai)=>{let n=0,body='';
-  for(const [t,it] of a.g){body+=`<tr class="sg"><td colspan="6">${t}</td></tr>`;
+  for(const [t,it] of build(a,o)){body+=`<tr class="sg"><td colspan="6">${t}</td></tr>`;
    for(const [k,q,u,nt] of it){const p=P[k],[pu,mo]=u||U[k];
     body+=`<tr><td>${p.id?`<img src="img/${p.id}.png" alt="" data-k="${k}">`:''}</td><td><button class="lk" data-k="${k}">${p.n}</button><br><span class="note">${ai+1}.${String(++n).padStart(2,'0')}${p.b?` · ${p.b} ${p.mo}`:p.svc?'':` · ${p.mo}`}${nt?' · '+nt:''}</span></td><td class="n">${q} ${p.um||'pza'}</td><td class="n">${fmt(pu+mo)}<br><span class="note">${p.svc?'servicio':`equipo ${fmt(pu)} + inst. ${fmt(mo)}`}</span></td><td class="n"><b>${fmt(q*(pu+mo))}</b></td><td>${ent(k)}</td></tr>`}}
-  return `<details class="ar"><summary><h3>${ai+1}. ${a.n} · ${a.lv}</h3><span class="s">${fmt(tot(a))}</span></summary><div class="scroll"><table class="stack"><thead><tr><th></th><th>Concepto</th><th>Cant.</th><th>Precio unitario</th><th>Importe</th><th>Entrega</th></tr></thead><tbody>${body}</tbody></table></div></details>`}).join('')+
+  return `<details class="ar"><summary><h3>${ai+1}. ${a.n} · ${a.lv}</h3><span class="s">${fmt(ts[ai])}</span></summary><div class="scroll"><table class="stack"><thead><tr><th></th><th>Concepto</th><th>Cant.</th><th>Precio unitario</th><th>Importe</th><th>Entrega</th></tr></thead><tbody>${body}</tbody></table></div></details>`}).join('')+
   `<details class="ar"><summary><h3>Viáticos y gastos de traslado</h3><span class="s">${fmt(VIAT)}</span></summary><p style="padding:0 16px" class="note">Un servicio para todo el proyecto.</p></details>`;
 }
 function catalog(){
@@ -518,20 +674,43 @@ function overview(){
   s.innerHTML=list.map(a=>`<g data-a="${a.id}"><rect x="${a.r[0]-N9[0]}" y="${N9[3]-a.r[3]}" width="${a.r[2]-a.r[0]}" height="${a.r[3]-a.r[1]}" fill="#5ec8f5" fill-opacity=".3" stroke="#5ec8f5" stroke-width=".25"/>${lbl(a)}</g>`).join('')};
  draw('#ov9',A.filter(a=>a.id!=='gym'));draw('#ov8',A.filter(a=>a.id==='gym'));draw('#ov7',A.filter(a=>a.id==='gym'));
 }
-const go=id=>{cur=id;vw=0;render();try{history.replaceState(null,'','#'+id)}catch(e){}};
+const QL={bas:'B',med:'M',rec:'R',plus:'P'};
+function quoteOf(id){
+ const o=OPT.find(x=>x.id===id),b=brk(o),no=`AUD-MTY-N9-001-${QL[id]}`;let txt=`Cotización ${no} · Opción ${o.n} · *Versión preliminar\nPartida\tConcepto\tMarca/Modelo\tCant.\tUM\tP. unitario\tImporte\n`;
+ let h=`<div class="qh"><img src="logo.png" alt="QTEK"><dl><dt>Cotización</dt><dd>${no}</dd><dt>Opción</dt><dd>${o.n} · ${spkN(o)} bocinas</dd><dt>Cliente</dt><dd>INSIDE · At'n Ing. Garay</dd><dt>Fecha</dt><dd>16/12/2026</dd></dl></div>
+ <p class="wm">*Versión preliminar, sujeta a la revisión de renders, alturas y trayectorias en sitio. Equipo de control: ${S.ctl==='yam'?'consola Yamaha EMX5':'amplificador EPCOM SF-2240UC'} en auditorios y gimnasio · nivel 8 ${S.n8==='cnl'?'con canaleta':'con cable negro sin canaleta'}.</p>`;
+ A.forEach((a,ai)=>{let n=0,rows='';const t=tot(a,o);
+  for(const [g,it] of build(a,o))for(const [k,q,u,nt] of it){const p=P[k],[pu,mo]=u||U[k],part=`${ai+1}.${String(++n).padStart(2,'0')}`,um=p.um||'pza',bm=p.b?`${p.b} ${p.mo}`:p.svc?'':p.mo;
+   rows+=`<tr><td>${part}</td><td>${p.n}${nt?`<br><span class="note">${nt}</span>`:''}</td><td>${bm}</td><td class="n">${q} ${um}</td><td class="n">${fmt(pu+mo)}</td><td class="n">${fmt(q*(pu+mo))}</td></tr>`;
+   txt+=`${part}\t${p.n}${nt?' ('+nt+')':''}\t${bm}\t${q}\t${um}\t${(pu+mo).toFixed(2)}\t${(q*(pu+mo)).toFixed(2)}\n`}
+  h+=`<div class="qa"><span>${ai+1}. ${a.n} · ${a.lv}</span><span>${fmt(t)}</span></div><div class="scroll"><table class="qt2"><thead><tr><th>Partida</th><th>Concepto (suministro e instalación)</th><th>Marca / modelo</th><th class="n">Cant.</th><th class="n">P. unitario</th><th class="n">Importe</th></tr></thead><tbody>${rows}</tbody></table></div>`});
+ h+=`<div class="qa"><span>Viáticos y gastos de traslado</span><span>${fmt(VIAT)}</span></div>`;
+ h+=`<div class="qf"><div><span>Subtotal</span><b>${fmt(b.sub)}</b></div><div><span>IVA 16 %</span><b>${fmt(b.sub*.16)}</b></div><div><span>Total</span><span>${fmt(b.sub*1.16)}</span></div></div>
+ <p class="note" style="margin-top:14px">Precios en moneda nacional, sin IVA en precios unitarios; incluyen suministro e instalación. Vigencia 7 días. Condiciones de pago por definir. Tiempo de entrega sujeto a disponibilidad. *Versión preliminar: no sustituye la cotización formal.</p>`;
+ txt+=`\tSubtotal\t\t\t\t\t${b.sub.toFixed(2)}\n\tIVA 16 %\t\t\t\t\t${(b.sub*.16).toFixed(2)}\n\tTotal\t\t\t\t\t${(b.sub*1.16).toFixed(2)}\n`;
+ $('#qtt').textContent=`Cotización preliminar · ${o.n}`;$('#qb').innerHTML=h;quoteOf.txt=txt;$('#qdlg').showModal();
+}
+const all=()=>{options();budget();summary();area();save()};
+const go=id=>{cur=id;vw=0;area();try{history.replaceState(null,'','#'+id)}catch(e){}};
 
 $('#tabs').innerHTML=A.map(a=>`<button class="tab" data-a="${a.id}">${a.n}</button>`).join('');
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)go(b.dataset.a)});
-$('#views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){vw=+b.dataset.v;render()}});
+$('#views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){vw=+b.dataset.v;area()}});
+$('#opts').addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){quoteOf(q.dataset.q);return}const b=e.target.closest('[data-o]');if(b){S.o=b.dataset.o;all()}});
+$('#bsel').addEventListener('click',e=>{const b=e.target.closest('[data-o],[data-ctl],[data-n8]');if(!b)return;if(b.dataset.o)S.o=b.dataset.o;if(b.dataset.ctl)S.ctl=b.dataset.ctl;if(b.dataset.n8)S.n8=b.dataset.n8;all()});
+$('#toggles').addEventListener('click',e=>{const b=e.target.closest('[data-ctl],[data-n8]');if(!b)return;if(b.dataset.ctl)S.ctl=b.dataset.ctl;if(b.dataset.n8)S.n8=b.dataset.n8;all()});
 document.querySelectorAll('#ov9,#ov8,#ov7').forEach(s=>s.addEventListener('click',e=>{const g=e.target.closest('[data-a]');if(g){go(g.dataset.a);$('#areas').scrollIntoView({behavior:'smooth'})}}));
-const spkInfo=g=>{const a=A.find(x=>x.id===cur),L=layout(a),i=+g.dataset.i,p=L[i],sub=a.subs?a.subs[p.si].n+' · ':'';showEq('vs6',`Bocina ${i+1} de ${L.length} · ${a.n} · ${sub}montaje en muro a ${p.h.toFixed(1)} m`)};
+const spkInfo=g=>{const a=A.find(x=>x.id===cur),L=layout(a,cfOf(a,opt())),i=+g.dataset.i,p=L[i],sub=a.subs?a.subs[p.si].n+' · ':'';showEq('vs6',`Bocina ${i+1} de ${L.length} · ${a.n} · ${sub}montaje en muro a ${p.h.toFixed(1)} m`)};
 $('#ov').addEventListener('click',e=>{const g=e.target.closest('.bk');if(g)spkInfo(g)});
 $('#ov').addEventListener('keydown',e=>{const g=e.target.closest('.bk');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();spkInfo(g)}});
 for(const s of ['#eqs','#cat','#det'])$(s).addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)showEq(b.dataset.k)});
+$('#qdlg').addEventListener('click',e=>{if(e.target===e.currentTarget||e.target.closest('[data-close]'))e.currentTarget.close()});
+$('#qcopy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(quoteOf.txt);e.target.textContent='Copiada'}catch(err){e.target.textContent='No se pudo copiar'}setTimeout(()=>e.target.textContent='Copiar',1800)});
 $('#eqdlg').addEventListener('click',e=>{if(e.target===e.currentTarget||e.target.closest('[data-close]'))e.currentTarget.close()});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(A.some(a=>a.id===h)&&h!==cur){cur=h;vw=0;render()}});
-summary();catalog();overview();render();
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(A.some(a=>a.id===h)&&h!==cur){cur=h;vw=0;area()}});
+catalog();overview();all();
 }
+
 </script>
 </body>
 </html>
