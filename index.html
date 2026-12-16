@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Propuesta de audio ambiental</title>
-<meta name="claude:search" content="Presentación para cliente de una propuesta de sistema de audio ambiental en auditorios, sala audiovisual, gimnasio y canchas, con cuatro opciones de cantidad de bocinas (básica, media, recomendada y plus) y una tabla comparativa de en qué rubros se concentra el presupuesto. Muestra cada área sobre su plano con la ubicación de bocinas, gabinete y canalización, una simulación sencilla de cobertura en decibeles, la ficha de cada equipo con foto y características, los importes por área con IVA y los puntos clave a revisar antes de instalar.">
+<meta name="claude:search" content="Presentación para cliente de una propuesta de sistema de audio ambiental en auditorios, sala audiovisual, gimnasio y canchas, en su propuesta básica de 22 bocinas, con el análisis de en qué rubros se concentra el presupuesto y una cotización preliminar. Muestra cada área sobre su plano con la ubicación de bocinas, gabinete y canalización, una simulación sencilla de cobertura en decibeles, la ficha de cada equipo con foto y características, los importes por área con IVA y los puntos clave a revisar antes de instalar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +38,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .top nav a:hover{background:linear-gradient(180deg,rgba(94,200,245,.45),rgba(94,200,245,.18));border-color:rgba(94,200,245,.8)}
 @media(max-width:600px){.top img{height:40px}}
 </style>
-<header class="top"><div class="wrap"><img src="logo.png" alt="QTEK"><nav aria-label="Secciones"><a href="#opciones">Opciones</a><a href="#areas">Áreas</a><a href="#presupuesto">Presupuesto</a><a href="#resumen">Inversión</a><a href="#equipo">Equipo</a><a href="#planos">Planos</a><a href="#revisar">Puntos a revisar</a><a href="#condiciones">Condiciones</a></nav></div></header>
+<header class="top"><div class="wrap"><img src="logo.png" alt="QTEK"><nav aria-label="Secciones"><a href="#opciones">Propuesta</a><a href="#areas">Áreas</a><a href="#presupuesto">Presupuesto</a><a href="#resumen">Inversión</a><a href="#equipo">Equipo</a><a href="#planos">Planos</a><a href="#revisar">Puntos a revisar</a><a href="#condiciones">Condiciones</a></nav></div></header>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:end}
@@ -59,7 +59,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   <div>
    <p class="kick">Propuesta técnica y económica · Cotización AUD-MTY-N9-001</p>
    <h1>Audio ambiental para auditorios, audiovisual, gimnasio y canchas</h1>
-   <p class="sub">Sonido uniforme a volumen cómodo en cada área, con bocinas de pared Yamaha, micrófonos inalámbricos y un gabinete de control por área. Elige una de las cuatro opciones, recorre cada espacio sobre su plano y toca cualquier bocina o equipo para ver su ficha.</p>
+   <p class="sub">Sonido uniforme a volumen cómodo en cada área, con bocinas de pared Yamaha, micrófonos inalámbricos y un gabinete de control por área. Recorre cada espacio sobre su plano y toca cualquier bocina o equipo para ver su ficha.</p>
    <div class="meta">
     <div><b>Cliente</b>INSIDE</div>
     <div><b>Atención</b>Ing. Garay</div>
@@ -74,6 +74,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 <style>
 .ops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
 @media(max-width:900px){.ops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sel1{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px 28px;background:linear-gradient(180deg,rgba(94,200,245,.16),var(--card));border:2px solid var(--hot);border-radius:18px;padding:18px 20px;margin-top:14px}
+@media(max-width:760px){.sel1{grid-template-columns:minmax(0,1fr)}}
+.sel1 .on{font:700 24px/1.1 "Space Grotesk",Inter,sans-serif}.sel1 .od{margin:8px 0;color:var(--mut)}
+.sel1 .ol{margin:0;padding-left:18px;font-size:15px}.sel1 .ol li{margin-bottom:4px}
+.sr{display:flex;flex-direction:column;gap:6px;justify-content:center}.sr b{font:700 clamp(30px,3.6vw,42px)/1.1 "Space Grotesk",Inter,sans-serif;color:var(--hot)}.sr .qb{margin-top:6px}
+.ops{display:block!important}
 .opw{display:flex;flex-direction:column;gap:6px}.opw .op{flex:1}
 .qb{border:1.5px solid var(--hot);background:transparent;color:var(--hot);border-radius:12px;padding:9px 12px;min-height:44px;cursor:pointer;font-weight:600;font-size:14px}
 .qb:hover{background:rgba(94,200,245,.15)}
@@ -94,8 +100,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 </style>
 <section class="band" id="opciones" style="padding-top:0">
  <div class="wrap">
-  <h2>Opciones de la propuesta</h2>
-  <p class="note" style="margin:8px 0 0">Las opciones cambian la cantidad de bocinas; el cable, la canalización, los controles de volumen, la mano de obra y el presupuesto se recalculan con ellas.</p>
+  <h2>Propuesta seleccionada</h2>
+  <p class="note" style="margin:8px 0 0">El cable, la canalización, los controles de volumen y la mano de obra están calculados para esta cantidad de bocinas.</p>
   <div class="ops" id="opts" role="group" aria-label="Opciones"></div>
   <div class="tg" id="toggles">
    <div><span class="l">Equipo de control en auditorios y gimnasio</span><button class="sw" data-ctl="yam">Consola Yamaha EMX5</button><button class="sw" data-ctl="epc">Amplificador EPCOM SF-2240UC (menor costo)</button></div>
@@ -231,13 +237,12 @@ tr.sg td{font-weight:600;font-size:13px;color:var(--mut);background:var(--bg);pa
  <div class="wrap">
   <h2>Análisis de presupuesto</h2>
   <div class="bsel" id="bsel">
-   <div><span class="l">Opción de instalación</span><span id="bopt" class="row"></span></div>
-   <div><span class="l">Equipo de control</span><button class="sw" data-ctl="yam">Consola Yamaha EMX5</button><button class="sw" data-ctl="epc">EPCOM SF-2240UC</button></div>
+      <div><span class="l">Equipo de control</span><button class="sw" data-ctl="yam">Consola Yamaha EMX5</button><button class="sw" data-ctl="epc">EPCOM SF-2240UC</button></div>
    <div><span class="l">Cableado nivel 8</span><button class="sw" data-n8="cnl">Con canaleta</button><button class="sw" data-n8="neg">Cable negro sin canaleta</button></div>
   </div>
   <div class="sumg">
    <div class="bars" id="bbars"></div>
-   <div><div class="scroll"><table class="bt" id="btab"></table></div><p class="note">La columna resaltada es la opción elegida. Los importes de equipo no incluyen su instalación, que se agrupa en mano de obra. Viáticos iguales en todas las opciones.</p></div>
+   <div><div class="scroll"><table class="bt" id="btab"></table></div><p class="note">Los importes de equipo no incluyen su instalación, que se agrupa en mano de obra.</p></div>
   </div>
  </div>
 </section>
@@ -348,7 +353,7 @@ footer{background:var(--deep);color:#fff;padding:18px max(4vw,16px);font-size:14
     <li>Precios sujetos a cambio sin previo aviso y a variaciones del tipo de cambio.</li>
     <li>El tiempo de entrega está sujeto a disponibilidad al momento de la orden; los tiempos por equipo se indican en el detalle de cada área.</li>
     <li>Incluye configuración, ecualización, pruebas y puesta en marcha por área, y viáticos y gastos de traslado del proyecto.</li>
-    <li>La opción Recomendado corresponde a la cotización AUD-MTY-N9-001; la opción elegida se formaliza en una cotización actualizada.</li>
+    <li>Propuesta básica, versión preliminar; se formaliza en una cotización actualizada que sustituye a la AUD-MTY-N9-001.</li>
    </ul>
    <div class="ct pj">
     <b class="pt">Proyecto elaborado por:</b>
@@ -429,20 +434,17 @@ const VIAT=100000;
 const RB=[['spk','Bocinas y control de volumen'],['amp','Consolas y amplificadores'],['mic','Micrófonos inalámbricos'],['rack','Gabinete, energía y respaldo'],['cab','Cableado de bocinas'],['cnl','Canalización'],['mo','Mano de obra de instalación'],['cfg','Configuración y pruebas'],['via','Viáticos y traslado']];
 const RBK={vs6:'spk',sf685:'spk',emx5:'amp',sf2240:'amp',mh:'mic',xlr:'mic',gab:'rack',ups:'rack',ch1:'rack',kit:'rack',pdu:'rack',cab:'cab',cnl:'cnl',cfg:'cfg'};
 // Opciones de cantidad de bocinas por área (gimnasio: PB, PA, canchas)
-const OPT=[
- {id:'bas',n:'Básico',d:'Lo mínimo indispensable para sonido ambiental.',c:{pon:[4],ori:[4],av:[4],gym:[4,4,2]}},
- {id:'med',n:'Medio',d:'Lo acordado en la revisión: 4 por auditorio, 4 en audiovisual y 6 por nivel de gimnasio.',c:{pon:[4],ori:[4],av:[4],gym:[6,6,4]}},
- {id:'rec',n:'Recomendado',d:'Propuesta actual, igual a la cotización AUD-MTY-N9-001.',c:{pon:[8],ori:[8],av:[6],gym:[8,8,4]}},
- {id:'plus',n:'Plus',d:'Más bocinas a menor volumen para la máxima uniformidad.',c:{pon:[10],ori:[12],av:[8],gym:[10,10,6]}}];
-const REC=OPT[2];
+const OPT=[{id:'bas',n:'Básico',d:'Sonido ambiental con lo indispensable: 4 bocinas por auditorio, 4 en audiovisual, 4 por nivel de gimnasio y 2 en canchas.',c:{pon:[4],ori:[4],av:[4],gym:[4,4,2]}}];
+// Cantidades de la cotización AUD-MTY-N9-001: base para escalar cable y canaleta
+const REC={c:{pon:[8],ori:[8],av:[6],gym:[8,8,4]}};
 const N9=[1449,2493.992,1514,2541.008];
 const A=[
  {id:'pon',n:'Auditorio Poniente',lv:'Nivel 9',img:'planos/poniente.png',ib:[1455.4,2502.799,1471.1,2513.901],r:[1456.43,2503.83,1470.14,2512.875],w:'ns',lh:1.2,h:2.6,rk:{side:'w',f:.14,out:.45},base:{cab:330,cnl:36,cnlU:[95.08333333333333,21]},
   gab:'Gabinete junto a la esquina norponiente, con no break y multicontacto'},
  {id:'ori',n:'Auditorios Oriente 1 y 2',lv:'Nivel 9',img:'planos/oriente.png',ib:[1489.4,2502.8,1506.3,2513.7],r:[1490.40,2503.78,1505.32,2512.70],sx:1497.85,split:true,w:'ns',lh:1.2,h:2.6,rk:{side:'e',f:.1,out:.35},base:{cab:228,cnl:37},
   gab:'Un solo equipo de control con un canal por sala: la sala que no se usa se silencia'},
- {id:'av',n:'Audiovisual',lv:'Nivel 9',img:'planos/audiovisual.png',ib:[1489.4,2511.899,1506.3,2521.001],r:[1490.40,2512.9,1505.35,2520.0],w:'ns',lh:1.2,h:2.6,rk:{side:'n',f:.047,out:.45},vol:1,fix:'sf2240',base:{cab:330,cnl:34},
-  gab:'Gabinete junto a la esquina norponiente; volumen ajustable desde la pared'},
+ {id:'av',n:'Audiovisual',lv:'Nivel 9',img:'planos/audiovisual.png',ib:[1489.4,2511.899,1506.3,2521.001],r:[1490.40,2512.9,1505.35,2520.0],w:'ns',lh:1.2,h:2.6,rk:{side:'n',f:.955,out:.45},rk0:{side:'n',f:.047,out:.45},vol:1,fix:'sf2240',base:{cab:330,cnl:34},
+  gab:'Gabinete junto a la esquina nororiente; volumen ajustable desde la pared'},
  {id:'gym',n:'Gimnasio y canchas',lv:'Niveles 7 y 8',img:'planos/gym.png',ib:[1478.7,2501.2,1506.45,2520.99],r:[1479.7,2502.0,1505.45,2519.99],lh:1.5,vol:1,base:{cab:640,cnl:150},
   views:[{lv:'Nivel 7',t:'gimnasio PB y canchas',img:'planos/gym7.png'},{lv:'Nivel 8',t:'gimnasio PA',img:'planos/gym.png'}],
   subs:[
@@ -452,7 +454,7 @@ const A=[
   gab:'Un solo gabinete en el gimnasio planta baja; el cable sube a planta alta y a canchas'}
 ];
 const K={hol:1.5,rk:3,baj:.6,fac:10,ent:4.5};
-let S={o:'rec',ctl:'yam',n8:'cnl'},cur=A[0].id,vw=0;
+let S={o:'bas',ctl:'yam',n8:'cnl'},cur=A[0].id,vw=0;
 try{const j=JSON.parse(localStorage.getItem('propAudio.v1')||'null');if(j&&OPT.some(o=>o.id===j.o))S=Object.assign(S,j)}catch(e){}
 try{const h=location.hash.slice(1);if(A.some(a=>a.id===h))cur=h}catch(e){}
 const save=()=>{try{localStorage.setItem('propAudio.v1',JSON.stringify(S))}catch(e){}};
@@ -543,7 +545,7 @@ function route(a,cf){
 
 // ----- partidas por área según opción -----
 function build(a,o){
- const cf=cfOf(a,o),L=layout(a,cf),R=route(a,cf),R0=route(a,cfOf(a,REC));
+ const cf=cfOf(a,o),L=layout(a,cf),R=route(a,cf),R0=route(a.rk0?Object.assign({},a,{id:a.id+'0',rk:a.rk0}):a,cfOf(a,REC));
  const ctl=a.fix||(S.ctl==='yam'?'emx5':'sf2240');
  const zw={};for(const p of L)zw[p.z]=(zw[p.z]||0)+p.t;
  const vol=a.vol?Object.values(zw).reduce((t,w)=>t+Math.max(1,Math.ceil(w/100-1e-9)),0):0;
@@ -630,14 +632,14 @@ function showEq(k,ctx){
 }
 
 function options(){
- $('#opts').innerHTML=OPT.map(o=>{const b=brk(o);return `<div class="opw"><button class="op" data-o="${o.id}" aria-pressed="${o.id===S.o}"><span class="on">${o.n}${o.id==='rec'?' <i>cotizado</i>':o.id==='med'?' <i>revisión 15/12</i>':''}</span><span class="od">${o.d}</span><span class="oq">${spkN(o)} bocinas</span><b>${fmt0(b.sub*1.16)}</b><span class="note">con IVA · ${fmt0(b.sub)} sin IVA</span><span class="pre">*Versión preliminar</span></button><button class="qb" data-q="${o.id}">Ver cotización ${o.n}</button></div>`}).join('');
+ const o=OPT[0],b=brk(o);
+ $('#opts').innerHTML=`<div class="sel1"><div><span class="on">Propuesta básica</span><p class="od">${o.d}</p><ul class="ol">${A.map(a=>`<li><b>${a.n}</b> · ${cfOf(a,o).reduce((t,x)=>t+x.n,0)} bocinas${a.subs?` (${a.subs.map((s2,i)=>`${cfOf(a,o)[i].n} ${s2.n.toLowerCase()}`).join(', ')})`:''}</li>`).join('')}</ul></div><div class="sr"><span class="note">Inversión total con IVA</span><b>${fmt(b.sub*1.16)}</b><span class="note">${fmt(b.sub)} sin IVA · ${spkN(o)} bocinas</span><span class="pre">*Versión preliminar</span><button class="qb" data-q="${o.id}">Ver cotización</button></div></div>`;
  document.querySelectorAll('[data-ctl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ctl===S.ctl));
  document.querySelectorAll('[data-n8]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n8===S.n8));
 }
 function budget(){
  const B=OPT.map(brk),si=OPT.findIndex(o=>o.id===S.o),bs=B[si],mx=Math.max(...RB.map(([k])=>bs[k]));
  const top=[...RB].sort((p,q)=>bs[q[0]]-bs[p[0]]).slice(0,3);
- $('#bopt').innerHTML=OPT.map(o=>`<button class="sw" data-o="${o.id}" aria-pressed="${o.id===S.o}">${o.n} · ${spkN(o)} bocinas</button>`).join('');
  const _bf=`En la opción ${OPT[si].n}, ${top.map(([k,n])=>`${n.toLowerCase()} (${Math.round(bs[k]/bs.sub*100)} %)`).join(', ')} concentran ${Math.round(top.reduce((t,[k])=>t+bs[k],0)/bs.sub*100)} % del presupuesto.`;
  $('#bbars').innerHTML=[...RB].sort((p,q)=>bs[q[0]]-bs[p[0]]).map(([k,n])=>`<div><div class="l"><span>${n}</span><b>${fmt0(bs[k])} · ${(bs[k]/bs.sub*100).toFixed(1)} %</b></div><div class="t"><i style="width:${bs[k]/mx*100}%"></i></div></div>`).join('');
  const cell=(v,i)=>`<td class="n${i===si?' sel':''}">${v}</td>`;
@@ -647,7 +649,7 @@ function budget(){
  <tr class="st"><td>Subtotal sin IVA</td>${B.map((b,i)=>cell(fmt(b.sub),i)).join('')}</tr>
  <tr><td>IVA 16 %</td>${B.map((b,i)=>cell(fmt(b.sub*.16),i)).join('')}</tr>
  <tr class="st"><td>Total con IVA</td>${B.map((b,i)=>cell(fmt(b.sub*1.16),i)).join('')}</tr>
- <tr><td>Diferencia contra Recomendado</td>${B.map((b,i)=>{const d=(b.sub-B[2].sub)*1.16;return cell(i===2?'—':(d<0?'−':'+')+fmt0(Math.abs(d)),i)}).join('')}</tr></tbody>`;
+ </tbody>`;
 }
 function summary(){
  const o=opt(),ts=A.map(a=>tot(a,o)),sub=ts.reduce((s,v)=>s+v,0)+VIAT,mx=Math.max(...ts,VIAT);
